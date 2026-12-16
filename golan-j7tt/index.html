@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>תוצרי תלמידים - גולן | Tech4Kids</title>
-<meta name="description" content="סיכום פעילות: תלמידי בית ספר גולן בנו 10 משחקי ארקייד, מהתכנון ועד משחק שאפשר לשחק בו. מוזמנים לשחק.">
+<meta name="description" content="סיכום פעילות בבית ספר גולן: שבוע הוויב קוד הבינלאומי, יסודות תכנות עם מיינקראפט, משחקים בתלת-ממד ב-Kodu ומשחקי ארקייד ברמה גבוהה יותר.">
 <meta name="theme-color" content="#0d2b4d">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:site_name" content="Tech4Kids">
 <meta property="og:title" content="תוצרי תלמידים - גולן | Tech4Kids">
-<meta property="og:description" content="תלמידי בית ספר גולן בנו 10 משחקי ארקייד. מוזמנים לשחק ולהתנסות.">
+<meta property="og:description" content="בינה מלאכותית, מיינקראפט, Kodu וארקייד: מה התלמידים למדו ובנו.">
 <meta property="og:image" content="https://kotlermike-net-ai.github.io/tech4kids-schools/assets/og-tech4kids.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -26,204 +26,152 @@
 :root{
   --bg:#faf6ee;
   --paper:#ffffff;
-  --ink:#12263f;
-  --ink-soft:#4a5b72;
+  --ink:#0d2b4d;
+  --ink-soft:#3d5878;
   --navy:#0d2b4d;
+  --navy-deep:#071a30;
   --coin:#f2b705;
-  --coin-dark:#d99a00;
-  --line:#e4dccb;
-  --radius:14px;
+  --line:#dcd3c0;
+  --on-navy-soft:#c9d6e8;
+  --r:10px;
+  --ease:cubic-bezier(0.23,1,0.32,1);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%}
 body{
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font-family:"Heebo","Assistant",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-  font-size:17px;
-  line-height:1.65;
-  -webkit-font-smoothing:antialiased;
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  caret-color:var(--coin);accent-color:var(--coin);
 }
+::selection{background:var(--coin);color:var(--navy)}
 a{color:inherit}
-.wrap{max-width:980px;margin:0 auto;padding:0 20px}
-.icon{width:24px;height:24px;flex:none}
-.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--coin);outline-offset:3px}
+h1,h2,h3{text-wrap:balance;letter-spacing:-.01em}
+p,li{text-wrap:pretty}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.icon{width:22px;height:22px;flex:none}
 
 /* top bar */
 .topbar{border-bottom:1px solid var(--line)}
 .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:10px;padding-bottom:10px}
-.school{font-size:14px;color:var(--ink-soft);margin:0}
-.school strong{color:var(--ink);font-weight:700}
-.logo{display:block;line-height:0;border-radius:8px;overflow:hidden;flex:none}
+.school{margin:0;font-size:14.5px;color:var(--ink-soft)}
+.school strong{color:var(--ink)}
+.logo{display:block;line-height:0;flex:none}
 .logo img{display:block;height:auto}
 .logo.top img{width:64px}
-.logo.foot img{width:52px}
+.logo.foot img{width:96px}
 
 /* hero */
-.hero{padding:44px 0 10px}
-.hero h1{
-  font-size:clamp(28px,6.4vw,46px);
-  line-height:1.2;
-  font-weight:800;
-  margin:0 0 26px;
-  letter-spacing:-.01em;
-}
-.label{
-  font-size:13px;
-  font-weight:700;
-  letter-spacing:.04em;
-  color:var(--ink-soft);
-  margin:0 0 8px;
-}
-.lead{
-  font-size:clamp(18px,3.6vw,23px);
-  line-height:1.75;
-  max-width:44em;
-  margin:0 0 26px;
-}
-/* marker highlight that draws itself */
-.lead mark{
-  color:inherit;
-  background:linear-gradient(var(--coin),var(--coin)) no-repeat 100% 92%/100% 40%;
-  padding:0 2px;
-  transition:background-size .8s ease .7s;
-}
-.js .lead mark{background-size:0% 40%}
-.js.ready .lead mark{background-size:100% 40%}
+.hero{padding:40px 0 36px}
+h1{font-size:clamp(26px,6.6vw,40px);line-height:1.2;font-weight:800;margin:0 0 22px}
+.lead{font-size:clamp(18px,4.2vw,21px);line-height:1.75;margin:0;max-width:34em}
 
-/* score counter */
-.hud{
-  display:inline-flex;align-items:center;gap:14px;
-  background:var(--navy);color:#fff;
-  border-radius:10px;
-  padding:10px 18px 10px 20px;
-  border-bottom:4px solid var(--coin);
-}
-.hud-num{
-  font-family:"Press Start 2P",monospace;
-  font-size:26px;line-height:1;color:var(--coin);
-  direction:ltr;min-width:2ch;text-align:center;
-}
-.hud-label{font-weight:700;font-size:16px}
-
-.px{height:8px;margin:34px 0 0;background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 16px);opacity:.14}
-
-/* sections */
-section{padding:44px 0 6px}
-h2{
-  font-size:clamp(22px,4.6vw,30px);
-  line-height:1.3;
-  margin:0 0 20px;
-  font-weight:800;
-}
-.section-note{color:var(--ink-soft);margin:-8px 0 26px;max-width:40em}
-
-/* skills */
-.skills{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:1fr}
-.skill{
-  display:flex;gap:14px;align-items:flex-start;
-  background:var(--paper);
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  padding:15px 16px;
-}
-.skill .ic{
-  width:44px;height:44px;flex:none;border-radius:10px;
-  background:var(--navy);color:var(--coin);
-  display:grid;place-items:center;
-}
-.skill h3{margin:0 0 2px;font-size:17px;font-weight:700;line-height:1.35}
-.skill p{margin:0;font-size:15.5px;color:var(--ink-soft);line-height:1.5}
-
-/* games: a dark "screen" band */
+/* peak: vibe code screen */
 .screen{
-  margin-top:52px;
-  padding:48px 0 56px;
-  background-color:var(--navy);
-  background-image:radial-gradient(rgba(255,255,255,.09) 1.5px,transparent 1.5px);
-  background-size:20px 20px;
-  color:#fff;
+  position:relative;background:var(--navy);color:#fff;
+  padding:52px 0 60px;margin:8px 0 0;overflow:hidden;
 }
-.screen .section-note{color:#c5d3e6}
-.games{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(2,1fr)}
-.game{
-  background:var(--paper);
-  color:var(--ink);
-  border:2px solid var(--ink);
-  border-radius:var(--radius);
-  box-shadow:4px 4px 0 var(--coin);
-  padding:16px 14px 14px;
-  display:flex;flex-direction:column;align-items:center;gap:10px;
-  transition:transform .15s ease, box-shadow .15s ease;
+.screen::before{ /* fine grain */
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-.game:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--coin)}
-.game .num{
-  font-family:"Press Start 2P",monospace;
-  font-size:22px;line-height:1;
-  color:var(--navy);
-  direction:ltr;
-}
-.game .gi{color:var(--coin-dark)}
-.game .name{font-weight:700;font-size:16px;line-height:1.2}
+.screen .wrap{position:relative}
+.kicker{margin:0 0 10px;font-size:14px;font-weight:700;color:var(--coin);letter-spacing:.02em}
+.screen h2{font-size:clamp(26px,6vw,36px);line-height:1.2;font-weight:800;margin:0 0 18px}
+.screen p{margin:0 0 14px;color:#eef3fa}
+.screen .soft{color:var(--on-navy-soft)}
+
+.games-h{font-size:clamp(22px,5vw,28px);font-weight:800;margin:40px 0 6px;color:#fff}
+.games{list-style:none;margin:16px 0 32px;padding:0;display:grid;gap:16px}
+.game{background:var(--paper);color:var(--ink);border:2px solid var(--navy-deep);border-radius:var(--r);box-shadow:5px 5px 0 var(--navy-deep);padding:18px 18px 16px}
+.game h4{margin:0 0 4px;font-size:20px;font-weight:800}
+.screen .game p{margin:0 0 14px;color:var(--ink-soft);font-size:16px}
+.game .btn{min-width:120px}
+.link-on-navy{color:#fff;font-weight:700;text-decoration:none;border-bottom:2px solid var(--coin)}
+@media (min-width:640px){.games{grid-template-columns:repeat(3,1fr)}.game{display:flex;flex-direction:column}.game p{flex:1}.game .btn{align-self:flex-start}}
+.skill-big{border-inline-start:4px solid var(--coin);padding:2px 16px 2px 0;margin:0 0 26px}
+.skill-big h3{margin:0 0 4px;font-size:20px;font-weight:800;color:#fff}
+.skill-big p{margin:0;color:var(--on-navy-soft)}
+
 .btn{
-  position:relative;
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  width:100%;
-  min-height:44px;
-  padding:8px 16px;
-  background:var(--coin);
-  color:var(--ink);
-  font-weight:800;font-size:16px;
-  text-decoration:none;
-  border:2px solid var(--ink);
-  border-radius:10px;
-  box-shadow:0 3px 0 var(--ink);
-  transition:transform .1s ease, box-shadow .1s ease, background .15s ease;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;
+  min-height:46px;padding:8px 18px;background:var(--coin);color:var(--navy);
+  font-weight:800;font-size:16px;text-decoration:none;
+  border:2px solid var(--navy-deep);border-radius:var(--r);box-shadow:3px 3px 0 var(--navy-deep);
+  transition:transform 140ms var(--ease),box-shadow 140ms var(--ease);
 }
-.btn:hover{background:#ffc928}
-.btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--coin);outline-offset:3px}
+.btn:active{transform:scale(.97)}
 .btn .icon{width:18px;height:18px}
-
-/* continue at home */
-.home{
-  background:var(--paper);
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  padding:22px;
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--navy-deep)}
 }
-.home p{margin:0 0 16px;max-width:38em}
-.home .btn{width:auto;direction:ltr}
 
-/* footer: small */
-footer{margin-top:48px;border-top:1px solid var(--line);padding:18px 0 26px}
-.foot-row{display:flex;align-items:center;gap:14px}
+/* activity sections (quieter) */
+.act{padding:56px 0 8px}
+.act + .act{border-top:1px solid var(--line);margin-top:40px;padding-top:48px}
+.act h2{font-size:clamp(23px,5.2vw,30px);line-height:1.25;font-weight:800;margin:0 0 14px}
+.act p{margin:0 0 14px;max-width:36em}
+.sub{margin:28px 0 10px;font-size:17px;font-weight:800}
+
+/* minecraft: clean list with thin rules */
+.rules{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rules li{display:flex;gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.rules b{flex:0 0 6.2em;font-weight:800}
+.rules span{color:var(--ink-soft)}
+
+/* kodu: games strip + one big skill */
+.gamelist{display:flex;flex-wrap:wrap;gap:8px 20px;margin:4px 0 20px;padding:0;list-style:none}
+.gamelist li{display:flex;align-items:center;gap:8px;font-weight:700}
+.gamelist .icon{color:var(--ink-soft);width:20px;height:20px}
+.big{
+  background:var(--paper);border:2px solid var(--navy);border-radius:var(--r);
+  box-shadow:4px 4px 0 var(--navy);padding:18px 18px 16px;margin:22px 0 12px;
+}
+.big h3{margin:0 0 4px;font-size:20px;font-weight:800}
+.big p{margin:0;color:var(--ink-soft)}
+.smalls{margin:0;color:var(--ink-soft);font-size:16px}
+.smalls b{color:var(--ink)}
+
+/* arcade: level meter */
+.levels{display:flex;gap:6px;align-items:flex-end;height:44px;margin:6px 0 22px;direction:ltr}
+.levels i{display:block;width:14px;background:var(--navy);border-radius:2px}
+.levels i:last-child{background:var(--coin)}
+.js .levels i{transform:scaleY(.2);transform-origin:bottom;opacity:.3}
+.js .levels.in i{transform:none;opacity:1;transition:transform 300ms var(--ease),opacity 300ms var(--ease);transition-delay:calc(var(--i)*60ms)}
+.lvl-num{font-family:"Press Start 2P",monospace;font-variant-numeric:tabular-nums}
+
+.home{margin:20px 0 0;font-size:15.5px;color:var(--ink-soft)}
+.home a{color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--coin);direction:ltr;display:inline-block}
+
+/* landing line */
+.landing{padding:52px 0 8px}
+.landing p{margin:0;font-size:clamp(20px,4.8vw,24px);font-weight:800;line-height:1.45;max-width:24em}
+
+footer{margin-top:44px;border-top:1px solid var(--line);padding:18px 0 28px}
+.foot-row{display:flex;align-items:center;gap:16px}
+.logo.foot{border-radius:8px;overflow:hidden}
 .foot-text{font-size:14px;line-height:1.5;color:var(--ink-soft)}
 .foot-text p{margin:0}
-.foot-text a{font-weight:700;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--coin);direction:ltr;display:inline-block;margin-top:2px}
+.foot-text a{font-weight:700;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--coin);direction:ltr;display:inline-block}
 
-/* motion (JS only) */
-.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease, transform .5s ease;transition-delay:var(--d,0ms)}
-.js .reveal.in{opacity:1;transform:none}
-.js .hero-in{opacity:0;transform:translateY(10px);animation:heroIn .6s ease forwards;animation-delay:var(--d,0ms)}
-@keyframes heroIn{to{opacity:1;transform:none}}
+/* motion */
+.js .rv{opacity:0;transform:scale(.97) translateY(10px)}
+.js .rv.in{opacity:1;transform:none;transition:opacity 300ms var(--ease),transform 300ms var(--ease);transition-delay:var(--d,0ms)}
+.js .hi{opacity:0;transform:scale(.97);animation:hi 300ms var(--ease) forwards;animation-delay:var(--d,0ms)}
+@keyframes hi{to{opacity:1;transform:none}}
 
 @media (min-width:640px){
   body{font-size:18px}
-  .hero{padding:64px 0 12px}
-  .skills{grid-template-columns:repeat(2,1fr);gap:14px}
-  .games{grid-template-columns:repeat(3,1fr);gap:20px}
+  .hero{padding:60px 0 44px}
   .logo.top img{width:72px}
 }
-@media (min-width:900px){
-  .games{grid-template-columns:repeat(5,1fr)}
-}
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .js .reveal,.js .hero-in{opacity:1;transform:none;transition:none;animation:none}
-  .lead mark,.js .lead mark{transition:none;background-size:100% 40%}
-  .game,.btn{transition:none}
+  .js .rv,.js .rv.in,.js .hi{transform:none;animation:none;transition:opacity 200ms linear}
+  .js .hi{opacity:1}
+  .js .levels i,.js .levels.in i{transform:none}
+  .btn{transition:none}
 }
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -233,129 +181,133 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding:18px 0 26px}
 <header class="topbar">
   <div class="wrap">
     <p class="school"><strong>בית ספר גולן</strong> · מדריכה: ליאת</p>
-    <a class="logo top" href="https://d-world.co.il" aria-label="Tech4Kids"><img src="../assets/logo.png" alt="Tech4Kids" width="240" height="216"></a>
+    <a class="logo top" href="https://d-world.co.il" target="_blank" rel="noopener" aria-label="Tech4Kids"><img src="../assets/logo.png" alt="Tech4Kids" width="240" height="216"></a>
   </div>
 </header>
 
 <main>
   <div class="hero">
     <div class="wrap">
-      <h1 class="hero-in">סיכום פעילות: תלמידים במסלול טכנולוגי</h1>
-      <p class="label hero-in" style="--d:100ms">מה בנו התלמידים</p>
-      <p class="lead hero-in" style="--d:160ms">התלמידים בנו משחקי ארקייד שלמים, <mark>מהתכנון ועד משחק שאפשר לשחק בו</mark>. כל אחד תכנן, עיצב דמויות, תכנת והוסיף צלילים ומוזיקה. בכל משחק תופסים אובייקטים על המסך לפני שהזמן נגמר, וכל תפיסה מוסיפה נקודות. כל תלמיד לקח את הרעיון למקום שהוא רצה, ויצאו <mark>10 משחקים שונים</mark>.</p>
-      <div class="hud hero-in" style="--d:240ms" aria-label="10 משחקים שנבנו"><span class="hud-num" id="count" data-to="10">10</span><span class="hud-label">משחקים שנבנו</span></div>
-      <div class="px" aria-hidden="true"></div>
+      <h1 class="hi">סיכום פעילות: תלמידים במסלול טכנולוגי</h1>
+      <h2 class="sr">מה בנו התלמידים</h2>
+      <p class="lead hi" style="--d:80ms">בתקופה האחרונה התלמידים בגולן הכירו ארבעה כלים שונים, התנסו בהם ותכנתו בהם. בשבוע הוויב קוד הבינלאומי כל בית הספר למד על בינה מלאכותית. לאורך התקופה הם פתרו משימות קוד עם דמויות ממיינקראפט, בנו משחקים בתלת-ממד ב-Kodu ועלו רמה במשחקי הארקייד. והילדים התלהבו.</p>
     </div>
   </div>
 
-  <section id="skills">
+  <section class="screen" aria-labelledby="vibe-h">
     <div class="wrap">
-      <h2 class="reveal">מה למדנו, ואילו מיומנויות התחזקו</h2>
-      <ul class="skills">
-        <li class="skill reveal">
-          <span class="ic"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></span>
-          <div><h3>תכנות</h3><p>לולאות ועקרונות תכנות. טיימר, נקודות ולוח תוצאות.</p></div>
-        </li>
-        <li class="skill reveal" style="--d:60ms">
-          <span class="ic"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6a9 9 0 0 0-9 9V3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/></svg></span>
-          <div><h3>חשיבה לוגית</h3><p>הפכו חוקי משחק לתנאים ולסדר פעולות.</p></div>
-        </li>
-        <li class="skill reveal">
-          <span class="ic"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></svg></span>
-          <div><h3>תכנון וניהול פרויקט</h3><p>מרעיון למשחק גמור, עם חלוקה למשימות.</p></div>
-        </li>
-        <li class="skill reveal" style="--d:60ms">
-          <span class="ic"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></svg></span>
-          <div><h3>עיצוב</h3><p>עיצבו דמויות ואובייקטים בעצמם.</p></div>
-        </li>
-        <li class="skill reveal">
-          <span class="ic"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/></svg></span>
-          <div><h3>קול ומוזיקה</h3><p>יצרו צלילים והלחינו מוזיקה.</p></div>
-        </li>
-        <li class="skill reveal" style="--d:60ms">
-          <span class="ic"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 13v8"/><path d="M12 3v3"/><path d="M2.354 10.354a1.207 1.207 0 0 1 0-1.708l2.06-2.06A2 2 0 0 1 5.828 6h12.344a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H5.828a2 2 0 0 1-1.414-.586z"/></svg></span>
-          <div><h3>קבלת החלטות</h3><p>כל תלמיד בחר נושא, אובייקטים ואופי למשחק.</p></div>
-        </li>
-        <li class="skill reveal">
-          <span class="ic"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></svg></span>
-          <div><h3>התייעצות</h3><p>התייעצו במהלך העבודה.</p></div>
-        </li>
-        <li class="skill reveal" style="--d:60ms">
-          <span class="ic"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></span>
-          <div><h3>פלטפורמות</h3><p>ראו שאפשר להריץ את אותו משחק בנייד ואפילו בקונסולות קטנות.</p></div>
-        </li>
-      </ul>
-    </div>
-  </section>
+      <p class="kicker rv">כל בית הספר</p>
+      <h2 id="vibe-h" class="rv">שעת הוויב קוד</h2>
+      <p class="rv">בית הספר השתתף בשבוע הוויב קוד הבינלאומי. בישראל היוזמה מתקיימת בשיתוף Wix, והשנה זו השנה התשיעית שלה.</p>
+      <p class="rv">בוויב קוד כותבים במילים פשוטות מה רוצים, והבינה המלאכותית בונה את זה. התלמידים למדו איך בונים פרומפט טוב, איך מזהים תמונה מזויפת ואיך משתמשים בבינה מלאכותית בזהירות.</p>
 
-  <section id="games" class="screen">
-    <div class="wrap">
-      <h2 class="reveal">מוזמנים לשחק</h2>
-      <p class="section-note reveal">אלה המשחקים שהילדים יצרו. לחצו כדי להתנסות בהם. כל משחק נפתח בלשונית חדשה.</p>
+      <h3 class="games-h rv">מוזמנים לשחק</h3>
+      <p class="soft rv">אלה המשחקים שבהם התלמידים התנסו. כל משחק נפתח בלשונית חדשה.</p>
       <ul class="games">
-        <li class="game reveal" style="--d:0ms"><span class="num">01</span><svg class="icon gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg><span class="name">משחק 1</span><a class="btn" href="https://arcade.makecode.com/S53759-82335-59012-29378" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><span>שחקו</span><span class="sr"> במשחק 1</span></a></li>
-        <li class="game reveal" style="--d:50ms"><span class="num">02</span><svg class="icon gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg><span class="name">משחק 2</span><a class="btn" href="https://arcade.makecode.com/S60442-69969-89883-59886" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><span>שחקו</span><span class="sr"> במשחק 2</span></a></li>
-        <li class="game reveal" style="--d:100ms"><span class="num">03</span><svg class="icon gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg><span class="name">משחק 3</span><a class="btn" href="https://arcade.makecode.com/S95975-42870-52561-41311" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><span>שחקו</span><span class="sr"> במשחק 3</span></a></li>
-        <li class="game reveal" style="--d:150ms"><span class="num">04</span><svg class="icon gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg><span class="name">משחק 4</span><a class="btn" href="https://arcade.makecode.com/S41565-22224-61527-32115" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><span>שחקו</span><span class="sr"> במשחק 4</span></a></li>
-        <li class="game reveal" style="--d:200ms"><span class="num">05</span><svg class="icon gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg><span class="name">משחק 5</span><a class="btn" href="https://arcade.makecode.com/S49402-70301-98343-04963" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><span>שחקו</span><span class="sr"> במשחק 5</span></a></li>
-        <li class="game reveal" style="--d:0ms"><span class="num">06</span><svg class="icon gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg><span class="name">משחק 6</span><a class="btn" href="https://arcade.makecode.com/S55525-36008-71868-87393" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><span>שחקו</span><span class="sr"> במשחק 6</span></a></li>
-        <li class="game reveal" style="--d:50ms"><span class="num">07</span><svg class="icon gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg><span class="name">משחק 7</span><a class="btn" href="https://arcade.makecode.com/S32918-75968-14206-00981" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><span>שחקו</span><span class="sr"> במשחק 7</span></a></li>
-        <li class="game reveal" style="--d:100ms"><span class="num">08</span><svg class="icon gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg><span class="name">משחק 8</span><a class="btn" href="https://arcade.makecode.com/S75688-44423-63083-93674" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><span>שחקו</span><span class="sr"> במשחק 8</span></a></li>
-        <li class="game reveal" style="--d:150ms"><span class="num">09</span><svg class="icon gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg><span class="name">משחק 9</span><a class="btn" href="https://arcade.makecode.com/S35722-11469-75061-29944" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><span>שחקו</span><span class="sr"> במשחק 9</span></a></li>
-        <li class="game reveal" style="--d:200ms"><span class="num">10</span><svg class="icon gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg><span class="name">משחק 10</span><a class="btn" href="https://arcade.makecode.com/S77772-74613-12272-34163" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><span>שחקו</span><span class="sr"> במשחק 10</span></a></li>
+        <li class="game rv">
+          <h4>העין הבולשת</h4>
+          <p>חוקרים תמונות ומחפשים סימנים לזיוף. לומדים איך בינה מלאכותית יוצרת תמונות, ואיך מזהים תמונה מזויפת.</p>
+          <a class="btn" href="https://detectiveeye.base44.app/" target="_blank" rel="noopener">שחקו</a>
+        </li>
+        <li class="game rv" style="--d:60ms">
+          <h4>פאזלפרומפט</h4>
+          <p>מרכיבים חלקי פאזל של מילים, ומהם נבנית תמונה. לומדים לכתוב פרומפט טוב.</p>
+          <a class="btn" href="https://puzzelpromter.base44.app/" target="_blank" rel="noopener">שחקו</a>
+        </li>
+        <li class="game rv" style="--d:120ms">
+          <h4>העיר הדיגיטלית</h4>
+          <p>עוזרים לבלש פיקסל לתקן תקלות בעיר, דרך משחקים קצרים. בודקים מידע, מזהים תוכן מטעה ומשתמשים בבינה מלאכותית בחוכמה.</p>
+          <a class="btn" href="https://digitalcity.base44.app/" target="_blank" rel="noopener">שחקו</a>
+        </li>
       </ul>
+
+      <div class="skill-big rv">
+        <h3>חשיבה ביקורתית</h3>
+        <p>לא כל תמונה או מידע ברשת הם אמת. התלמידים למדו לבדוק לפני שמאמינים.</p>
+      </div>
+      <a class="link-on-navy rv" href="https://hourofvibecode.co.il" target="_blank" rel="noopener">לפרטים על היוזמה: hourofvibecode.co.il</a>
     </div>
   </section>
 
-  <section id="home">
+  <section class="act" aria-labelledby="mc-h">
     <div class="wrap">
-      <h2 class="reveal">ממשיכים בבית</h2>
-      <div class="home reveal">
-        <p>MakeCode Arcade חינמי ורץ בדפדפן. אפשר לפתוח כל משחק, לראות את הקוד ולשנות אותו, או להתחיל משחק חדש.</p>
-        <a class="btn" href="https://arcade.makecode.com" target="_blank" rel="noopener"><span>arcade.makecode.com</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+      <h2 id="mc-h" class="rv">לומדים יסודות תכנות עם דמויות ממיינקראפט</h2>
+      <p class="rv">התלמידים למדו יסודות תכנות באמצעות דמויות ממיינקראפט. בכל שלב הם הובילו דמות אל המשימה בעזרת בלוקים של קוד. השלבים נעשו מאתגרים יותר, והמתקדמים למדו גם פונקציות. בסוף, אחרי שלמדו את כל הפקודות, כל תלמיד בנה משחק משלו.</p>
+      <h3 class="sub rv">מה למדנו</h3>
+      <ul class="rules">
+        <li class="rv"><b>לולאות</b><span>חוזרים על פעולה בלי לכתוב אותה שוב ושוב</span></li>
+        <li class="rv" style="--d:50ms"><b>תנאים</b><span>הדמות בודקת מה יש מולה ומחליטה מה לעשות</span></li>
+        <li class="rv" style="--d:100ms"><b>פונקציות</b><span>מאגדים כמה פקודות לפקודה אחת. נושא למתקדמים</span></li>
+        <li class="rv" style="--d:150ms"><b>משתנים</b><span>שומרים מידע, כמו ניקוד, ומשנים אותו במהלך המשחק</span></li>
+        <li class="rv" style="--d:200ms"><b>תכנון</b><span>חושבים על כל הדרך לפני שמריצים</span></li>
+      </ul>
+      <p class="home rv">ממשיכים בבית: הקורס פתוח בחינם בדפדפן. <a href="https://studio.code.org/s/mc" target="_blank" rel="noopener">studio.code.org/s/mc</a></p>
+    </div>
+  </section>
+
+  <section class="act" aria-labelledby="kodu-h">
+    <div class="wrap">
+      <h2 id="kodu-h" class="rv">Kodu: פיתוח משחקים בתלת-ממד</h2>
+      <p class="rv">ב-Kodu Game Lab, סביבת פיתוח משחקים של מיקרוסופט, התלמידים בנו משחקים בתלת-ממד ותכנתו מה כל דמות עושה:</p>
+      <ul class="gamelist rv">
+        <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1.5"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></svg>תופסת</li>
+        <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg>מירוץ אופנועים ומכוניות</li>
+        <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m12 7 4 3-1.5 5h-5L8 10z"/></svg>כדורגל</li>
+        <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg>משחק אישי</li>
+      </ul>
+      <p class="rv">במשחק האישי כל תלמיד כתב תסריט ועלילה ובחר דמויות. הם גם הכירו את הקהילה הבינלאומית של יוצרי Kodu, שבה ילדים מכל העולם משתפים משחקים.</p>
+      <div class="big rv">
+        <h3>אירועים</h3>
+        <p>כשמשהו קורה במשחק, הדמות מגיבה. זה הבסיס של כל משחק מחשב.</p>
       </div>
+      <ul class="rules rv">
+        <li><b>תסריטים</b><span>כותבים עלילה ומחליטים מה קורה בכל שלב</span></li>
+        <li><b>עיצוב</b><span>בונים את העולם והדמויות בתלת-ממד</span></li>
+        <li><b>התנגשויות</b><span>מה קורה כשדמות פוגשת דמות או חפץ</span></li>
+      </ul>
+      <p class="home rv">ממשיכים בבית: Kodu חינמי למחשבי Windows. <a href="https://www.kodugamelab.com/" target="_blank" rel="noopener">kodugamelab.com</a></p>
+    </div>
+  </section>
+
+  <section class="act" aria-labelledby="arc-h">
+    <div class="wrap">
+      <h2 id="arc-h" class="rv">ארקייד: עולים רמה</h2>
+      <div class="levels" id="levels" aria-hidden="true"><i style="height:20%;--i:0"></i><i style="height:40%;--i:1"></i><i style="height:60%;--i:2"></i><i style="height:80%;--i:3"></i><i style="height:100%;--i:4"></i></div>
+      <p class="rv">התלמידים המשיכו ב-MakeCode Arcade, והפעם ברמה גבוהה יותר. המשחקים ארוכים ומורכבים יותר ודורשים יותר תכנון. אפשר לשחק בהם גם כמה שחקנים ביחד (מולטיפלייר). את הדמויות התלמידים מציירים בעצמם, פיקסל אחר פיקסל.</p>
+      <p class="smalls rv">מיומנויות: <b>תכנון פרויקט ארוך</b> · <b>מולטיפלייר</b> · <b>עיצוב בפיקסלים</b></p>
+      <p class="home rv">ממשיכים בבית: MakeCode Arcade חינמי ורץ בדפדפן. <a href="https://arcade.makecode.com" target="_blank" rel="noopener">arcade.makecode.com</a></p>
+    </div>
+  </section>
+
+  <section class="landing" aria-label="סיכום">
+    <div class="wrap">
+      <p class="rv">התלמידים למדו לבנות עם טכנולוגיה, וגם לבדוק אותה בעין ביקורתית.</p>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap foot-row">
-    <a class="logo foot" href="https://d-world.co.il" aria-label="Tech4Kids"><img src="../assets/logo.png" alt="Tech4Kids" width="240" height="216"></a>
+    <a class="logo foot" href="https://d-world.co.il" target="_blank" rel="noopener" aria-label="Tech4Kids"><img src="../assets/logo.png" alt="" width="240" height="216"></a>
     <div class="foot-text">
       <p>Tech4Kids - מסלולי טכנולוגיה לילדים</p>
-      <a href="https://d-world.co.il">d-world.co.il</a>
+      <a href="https://d-world.co.il" target="_blank" rel="noopener">d-world.co.il</a>
     </div>
   </div>
 </footer>
 
 <script>
 (function(){
-  var root=document.documentElement;
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  window.addEventListener('load',function(){setTimeout(function(){root.classList.add('ready')},80)});
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('in')}); ['levels'].forEach(function(id){document.getElementById(id).classList.add('in')}); return; }
+  var io = new IntersectionObserver(function(list){
+    list.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  },{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e)});
+  var lv = document.getElementById('levels');
+  new IntersectionObserver(function(l,o){ if(l[0].isIntersecting){ lv.classList.add('in'); o.disconnect(); } },{threshold:.6}).observe(lv);
 
-  // reveal on scroll
-  var els=document.querySelectorAll('.reveal');
-  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')})}
-  else{
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}});
-    },{threshold:.12,rootMargin:'0px 0px -30px 0px'});
-    els.forEach(function(e){io.observe(e)});
-  }
-
-  // arcade-style counter: steps from 0 to the final number
-  var c=document.getElementById('count');
-  if(c&&!reduce){
-    var to=parseInt(c.getAttribute('data-to'),10),n=0;
-    c.textContent='0';
-    setTimeout(function(){
-      var t=setInterval(function(){
-        n++;c.textContent=String(n);
-        if(n>=to){clearInterval(t)}
-      },90);
-    },700);
-  }
 })();
 </script>
 </body>
