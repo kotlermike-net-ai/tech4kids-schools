@@ -198,6 +198,17 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:18px 0 26px}
 .home{border:2px dashed var(--sand-line);border-radius:var(--radius);background:var(--paper)}
 .chat{background:#efe3cc}
 
+
+.num{display:inline-grid;place-items:center;width:1.5em;height:1.5em;margin-inline-end:.4em;border:2px solid var(--ink);border-radius:50%;background:var(--coin);color:var(--ink);font-family:"Press Start 2P",monospace;font-size:.5em;line-height:1;vertical-align:.35em;font-variant-numeric:tabular-nums;box-shadow:2px 2px 0 var(--ink)}
+.act h2.big{display:flex;flex-wrap:wrap;align-items:center}
+.act h2.big .num{font-size:.42em;flex:none}
+.act h2.big small{flex-basis:100%}
+.topics{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.topics a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px 6px 16px;background:var(--paper);border:2px solid var(--ink);border-radius:var(--radius);text-decoration:none;font-weight:700;box-shadow:3px 3px 0 var(--ink);transition:transform 140ms var(--ease)}
+.topics a .num{font-size:11px;width:24px;height:24px;vertical-align:0;box-shadow:none}
+.topics a:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.topics a:hover{transform:translateY(-2px)}}
+
 /* motion */
 .js .rv{opacity:0;transform:scale(.97) translateY(8px);transition:opacity 280ms var(--ease),transform 280ms var(--ease);transition-delay:var(--d,0ms)}
 .js .rv.in{opacity:1;transform:none}
@@ -232,13 +243,14 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:18px 0 26px}
       <p class="grade rv" style="--d:60ms">שכבת ו'</p>
       <p class="label rv" style="--d:100ms">מה בנו התלמידים</p>
       <p class="lead measure rv" style="--d:140ms">בתקופה האחרונה התלמידים בשרת למדו <span class="tool">Vibe Coding</span>: בונים משחקים בעזרת בינה מלאכותית. כל תלמיד או זוג בחר רעיון משלו, ויצאו משחקים שונים מאוד: קליקר מכוניות, דוכן סופגניות, משחק זיכרון, פינג פונג ועוד. בנוסף הם למדו יסודות סייבר, ואיך מזהים חדשות מזויפות.</p>
+      <nav class="topics rv" style="--d:180ms" aria-label="הנושאים שלמדו"><a href="#vibe"><span class="num">1</span><span class="tool">Vibe Coding</span></a><a href="#cyber"><span class="num">2</span>סייבר</a><a href="#fake"><span class="num">3</span>פייק ניוז</a></nav>
     </div>
   </div>
 
   <!-- Activity 1 -->
   <section class="act" id="vibe">
     <div class="wrap">
-      <h2 class="rv big"><span class="tool">Vibe Coding</span><small>בונים משחקים עם בינה מלאכותית</small></h2>
+      <h2 class="rv big"><span class="num">1</span><span class="tool">Vibe Coding</span><small>בונים משחקים עם בינה מלאכותית</small></h2>
       <p class="measure rv">ב-Vibe Coding מתארים במילים מה רוצים לבנות, והבינה המלאכותית כותבת את הקוד. זו דרך חדשה לפתח תוכנה, שנולדה רק בשנים האחרונות. התלמידים כתבו בקשה, שיחקו בתוצאה וביקשו תיקונים, עד שהמשחק עבד כמו שרצו. בחלק מהמשחקים יש שלבים, ניקוד, צלילים וחנות שדרוגים.</p>
       <h3 class="rv">מה למדנו, ואילו מיומנויות התחזקו</h3>
       <ul class="lines">
@@ -275,7 +287,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:18px 0 26px}
   <!-- Activity 2 -->
   <section class="act" id="cyber">
     <div class="wrap">
-      <h2 class="rv">סייבר: איך מחשבים מדברים, ואיך מגינים עליהם</h2>
+      <h2 class="rv"><span class="num">2</span>סייבר: איך מחשבים מדברים, ואיך מגינים עליהם</h2>
       <p class="measure rv">התלמידים הכירו את יסודות הסייבר: איך מידע עובר בין מחשבים ברשת, ואיך מגינים עליו. הם הריצו פקודות תקשורת בחלון הפקודות (CMD) ועשו סימולציה מבוקרת של הצפת שרת בבקשות (DDoS), כדי להבין איך מתגוננים מפניה. הם גם למדו על סוגים של תוכנות זדוניות ותרגלו איתור וירוסים בקבצים.</p>
       <p class="measure rv">הכול נעשה בסביבה סגורה ובטוחה, עם דגש על אחריות ושימוש נכון בכלים.</p>
       <h3 class="rv">המושגים שלמדנו</h3>
@@ -292,7 +304,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:18px 0 26px}
   <!-- Activity 3 -->
   <section class="act" id="fake">
     <div class="wrap">
-      <h2 class="rv">פייק ניוז: לבדוק לפני שמעבירים</h2>
+      <h2 class="rv"><span class="num">3</span>פייק ניוז: לבדוק לפני שמעבירים</h2>
       <p class="measure rv">התלמידים למדו מה זה פייק ניוז, למה אנשים מפיצים אותו ולמה הוא מתפשט מהר. הם למדו סימנים שעוזרים לזהות הודעה מזויפת, ושיחקו במשחק בילוש: קוראים הודעה ומחליטים אם היא אמיתית.</p>
 
       <h3 class="rv">נסו בעצמכם: מה חשוד בהודעה הזו?</h3>
