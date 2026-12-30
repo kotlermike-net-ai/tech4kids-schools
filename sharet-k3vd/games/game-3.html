@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מצאו את ספגי</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #fdf6ec 0%, #f5e6d3 100%);
+      color: #4a3525;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Background Emoji Layer */
+    #emoji-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .floating-emoji {
+      position: absolute;
+      font-size: 2.6rem;
+      opacity: 0;
+      animation: floatEmoji 2.8s ease-out forwards;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.12));
+    }
+
+    @keyframes floatEmoji {
+      0% {
+        transform: translateY(30px) scale(0.5) rotate(-10deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.92;
+      }
+      80% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(-140px) scale(1.2) rotate(12deg);
+        opacity: 0;
+      }
+    }
+
+    header {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 960px;
+      padding: 18px 20px 10px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 2.3rem;
+      color: #5c3a21;
+      text-shadow: 0 2px 4px rgba(92, 58, 33, 0.12);
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(6px);
+      padding: 10px 18px;
+      border-radius: 18px;
+      box-shadow: 0 4px 14px rgba(92, 58, 33, 0.12);
+      border: 2px solid #d7b899;
+    }
+
+    .stat-badge {
+      background: #f3e2cf;
+      padding: 6px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #5c3a21;
+      border: 1px solid #d5b493;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      padding: 8px 15px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      font-family: inherit;
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: #8c5832;
+      color: #fff;
+      box-shadow: 0 3px 8px rgba(140, 88, 50, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: #734524;
+    }
+
+    .btn-secondary {
+      background: #e6cbb1;
+      color: #4a3525;
+      border: 1px solid #c9a482;
+    }
+
+    .btn-secondary:hover {
+      background: #dcbba0;
+    }
+
+    /* Game Grid */
+    main {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 960px;
+      padding: 16px 20px 36px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .grid {
+      display: grid;
+      gap: 14px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .grid.level-1 {
+      grid-template-columns: repeat(4, minmax(110px, 165px));
+    }
+
+    .grid.level-2 {
+      grid-template-columns: repeat(5, minmax(95px, 150px));
+    }
+
+    @media (max-width: 680px) {
+      .grid.level-1 {
+        grid-template-columns: repeat(3, minmax(90px, 1fr));
+      }
+      .grid.level-2 {
+        grid-template-columns: repeat(4, minmax(75px, 1fr));
+      }
+      h1 {
+        font-size: 1.85rem;
+      }
+    }
+
+    /* Card Styling */
+    .card {
+      aspect-ratio: 3 / 4;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      border-radius: 16px;
+      box-shadow: 0 6px 14px rgba(74, 53, 37, 0.16);
+    }
+
+    .card.flipped .card-inner,
+    .card.matched .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      overflow: hidden;
+    }
+
+    /* Gentle Brown Striped Card Back */
+    .card-back {
+      background-color: #c8a27e;
+      background-image: repeating-linear-gradient(
+        45deg,
+        #c8a27e,
+        #c8a27e 14px,
+        #9e734d 14px,
+        #9e734d 28px
+      );
+      border: 4px solid #7c5434;
+    }
+
+    .paw-badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(255, 248, 238, 0.9);
+      border: 3px solid #7c5434;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Card Front */
+    .card-front {
+      background: #fffdf9;
+      border: 4px solid #b58963;
+      transform: rotateY(180deg);
+      justify-content: space-between;
+      padding: 10px 6px;
+    }
+
+    .card.matched .card-front {
+      border-color: #4caf50;
+      background: #f4fbf4;
+    }
+
+    .card.spagi-card.matched .card-front {
+      border-color: #ff6b8b;
+      background: #fff0f4;
+      box-shadow: 0 0 18px rgba(255, 107, 139, 0.45);
+    }
+
+    .animal-art {
+      width: 78%;
+      height: 68%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .animal-art svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .animal-name {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #4a3525;
+      text-align: center;
+      background: #f6e7d7;
+      padding: 4px 10px;
+      border-radius: 10px;
+      width: 92%;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 28, 15, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 20px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      background: #fffaf3;
+      border: 4px solid #8c5832;
+      border-radius: 24px;
+      max-width: 440px;
+      width: 100%;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+      animation: popUp 0.32s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+
+    @keyframes popUp {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-card.spagi-modal {
+      border-color: #ff5c8a;
+      background: linear-gradient(180deg, #fff5f8 0%, #fffaf3 100%);
+    }
+
+    .modal-emoji {
+      font-size: 3.5rem;
+      margin-bottom: 8px;
+    }
+
+    .modal-title {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #5c3a21;
+      margin: 0 0 10px;
+    }
+
+    .spagi-modal .modal-title {
+      color: #d6336c;
+    }
+
+    .modal-text {
+      font-size: 1.15rem;
+      line-height: 1.5;
+      margin: 0 0 20px;
+      color: #4a3525;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <div id="emoji-bg"></div>
+
+  <header>
+    <h1>🐾 מצאו את ספגי 🐾</h1>
+    <div class="top-bar">
+      <div class="stat-badge" id="level-display">שלב 1: רגיל (6 זוגות)</div>
+      <div class="stat-badge" id="pairs-display">זוגות: 0 / 6</div>
+      <div class="stat-badge" id="moves-display">מהלכים: 0</div>
+      <button class="btn-secondary" id="sound-toggle">🔊 צלילים פעילים</button>
+      <button class="btn-secondary" id="test-voice-btn">🗣️ בדוק קול</button>
+      <button class="btn-primary" id="restart-btn">🔄 משחק חדש</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid level-1" id="game-grid"></div>
+  </main>
+
+  <!-- Spagi Special Modal -->
+  <div class="modal-backdrop" id="spagi-modal">
+    <div class="modal-card spagi-modal">
+      <div class="modal-emoji">🐶💖😍</div>
+      <h2 class="modal-title">כל הכבוד! לו קוראים ספגי!</h2>
+      <p class="modal-text">מצאת את השיצו המתוק שלנו! איזה זיכרון מדהים!</p>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="replay-spagi-voice">🔊 השמע שוב</button>
+        <button class="btn-primary" id="close-spagi-modal">המשך במשחק ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Level Complete Modal -->
+  <div class="modal-backdrop" id="level-modal">
+    <div class="modal-card">
+      <div class="modal-emoji" id="level-modal-emoji">🏆🎉</div>
+      <h2 class="modal-title" id="level-modal-title">כל הכבוד! סיימת את השלב!</h2>
+      <p class="modal-text" id="level-modal-text"></p>
+      <div class="modal-actions">
+        <button class="btn-primary" id="next-level-btn">עבור לרמה קשה (10 זוגות) 🚀</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Custom SVG Dog & Animal Illustrations
+    function makeDogSVG(furColor, earColor, spotColor = null, accessory = null) {
+      return `
+        <svg viewBox="0 0 120 120">
+          <!-- Ears -->
+          <ellipse cx="28" cy="52" rx="14" ry="26" transform="rotate(15 28 52)" fill="${earColor}" stroke="#4a3525" stroke-width="3"/>
+          <ellipse cx="92" cy="52" rx="14" ry="26" transform="rotate(-15 92 52)" fill="${earColor}" stroke="#4a3525" stroke-width="3"/>
+          <!-- Head -->
+          <circle cx="60" cy="62" r="36" fill="${furColor}" stroke="#4a3525" stroke-width="3"/>
+          ${spotColor ? `<circle cx="44" cy="52" r="14" fill="${spotColor}" opacity="0.85"/>` : ''}
+          ${accessory === 'bow' ? `
+            <path d="M52 24 L60 30 L68 24 L66 34 L54 34 Z" fill="#ff5c8a" stroke="#4a3525" stroke-width="2"/>
+            <circle cx="60" cy="29" r="3.5" fill="#ffd166"/>
+          ` : ''}
+          ${accessory === 'fluff' ? `
+            <circle cx="46" cy="30" r="11" fill="#fff" stroke="#4a3525" stroke-width="2.5"/>
+            <circle cx="60" cy="26" r="13" fill="#fff" stroke="#4a3525" stroke-width="2.5"/>
+            <circle cx="74" cy="30" r="11" fill="#fff" stroke="#4a3525" stroke-width="2.5"/>
+          ` : ''}
+          <!-- Eyes -->
+          <circle cx="46" cy="56" r="5" fill="#2b1d12"/>
+          <circle cx="44.5" cy="54.5" r="1.8" fill="#ffffff"/>
+          <circle cx="74" cy="56" r="5" fill="#2b1d12"/>
+          <circle cx="72.5" cy="54.5" r="1.8" fill="#ffffff"/>
+          <!-- Muzzle -->
+          <ellipse cx="60" cy="72" rx="16" ry="12" fill="#fff7ed"/>
+          <!-- Nose -->
+          <ellipse cx="60" cy="68" rx="6.5" ry="4.5" fill="#2b1d12"/>
+          <!-- Smile & Tongue -->
+          <path d="M51 75 Q60 83 69 75" fill="none" stroke="#2b1d12" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M56 78 Q60 88 64 78" fill="#ff758f" stroke="#2b1d12" stroke-width="1.8"/>
+        </svg>
+      `;
+    }
+
+    function makePointyDogSVG(furColor, innerEar, maskColor = null) {
+      return `
+        <svg viewBox="0 0 120 120">
+          <!-- Pointy Ears -->
+          <polygon points="26,52 36,16 54,44" fill="${furColor}" stroke="#4a3525" stroke-width="3" stroke-linejoin="round"/>
+          <polygon points="32,46 37,24 48,42" fill="${innerEar}"/>
+          <polygon points="94,52 84,16 66,44" fill="${furColor}" stroke="#4a3525" stroke-width="3" stroke-linejoin="round"/>
+          <polygon points="88,46 83,24 72,42" fill="${innerEar}"/>
+          <!-- Head -->
+          <circle cx="60" cy="64" r="35" fill="${furColor}" stroke="#4a3525" stroke-width="3"/>
+          ${maskColor ? `<path d="M35 64 Q60 44 85 64 Q85 95 60 98 Q35 95 35 64 Z" fill="${maskColor}"/>` : ''}
+          <!-- Eyes -->
+          <circle cx="47" cy="58" r="5" fill="#2b1d12"/>
+          <circle cx="45.5" cy="56.5" r="1.8" fill="#fff"/>
+          <circle cx="73" cy="58" r="5" fill="#2b1d12"/>
+          <circle cx="71.5" cy="56.5" r="1.8" fill="#fff"/>
+          <!-- Nose & Mouth -->
+          <ellipse cx="60" cy="70" rx="6" ry="4.5" fill="#2b1d12"/>
+          <path d="M51 77 Q60 85 69 77" fill="none" stroke="#2b1d12" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    const ANIMALS = [
+      {
+        id: 'shihtzu',
+        name: 'שיצו',
+        isSpagi: true,
+        svg: makeDogSVG('#ffffff', '#c68b59', '#d9a066', 'bow')
+      },
+      {
+        id: 'golden',
+        name: 'גולדן רטריבר',
+        svg: makeDogSVG('#f4c468', '#dfa442')
+      },
+      {
+        id: 'pug',
+        name: 'פאג',
+        svg: makeDogSVG('#e2c391', '#4a3525', '#5c4332')
+      },
+      {
+        id: 'husky',
+        name: 'האסקי סיבירי',
+        svg: makePointyDogSVG('#6b7280', '#fbcfe8', '#ffffff')
+      },
+      {
+        id: 'dalmatian',
+        name: 'דלמטי',
+        svg: makeDogSVG('#ffffff', '#2b1d12', '#2b1d12')
+      },
+      {
+        id: 'corgi',
+        name: 'קורגי',
+        svg: makePointyDogSVG('#e88d38', '#ffd6a5', '#ffffff')
+      },
+      {
+        id: 'poodle',
+        name: 'פודל',
+        svg: makeDogSVG('#f9ebe0', '#e6ccb2', null, 'fluff')
+      },
+      {
+        id: 'shepherd',
+        name: 'רועה גרמני',
+        svg: makePointyDogSVG('#c98642', '#3d2817', '#3d2817')
+      },
+      {
+        id: 'beagle',
+        name: 'ביגל',
+        svg: makeDogSVG('#ffffff', '#8d5524', '#c68642')
+      },
+      {
+        id: 'dachshund',
+        name: 'כלב תחש',
+        svg: makeDogSVG('#7f4f24', '#582f0e')
+      },
+      {
+        id: 'frenchie',
+        name: 'בולדוג צרפתי',
+        svg: makePointyDogSVG('#d6ccc2', '#f5cac3', '#edede9')
+      },
+      {
+        id: 'kitten',
+        name: 'חתלתול',
+        svg: `
+          <svg viewBox="0 0 120 120">
+            <polygon points="24,54 32,18 54,42" fill="#ffb703" stroke="#4a3525" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="96,54 88,18 66,42" fill="#ffb703" stroke="#4a3525" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="60" cy="64" r="35" fill="#ffb703" stroke="#4a3525" stroke-width="3"/>
+            <circle cx="46" cy="58" r="5" fill="#2b1d12"/>
+            <circle cx="74" cy="58" r="5" fill="#2b1d12"/>
+            <polygon points="55,67 65,67 60,73" fill="#ff758f"/>
+            <path d="M52 75 Q60 82 68 75" fill="none" stroke="#2b1d12" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="20" y1="64" x2="38" y2="66" stroke="#4a3525" stroke-width="2"/>
+            <line x1="20" y1="72" x2="38" y2="71" stroke="#4a3525" stroke-width="2"/>
+            <line x1="82" y1="66" x2="100" y2="64" stroke="#4a3525" stroke-width="2"/>
+            <line x1="82" y1="71" x2="100" y2="72" stroke="#4a3525" stroke-width="2"/>
+          </svg>
+        `
+      }
+    ];
+
+    // Game State
+    let currentLevel = 1; // 1 = 6 pairs, 2 = 10 pairs
+    let flippedCards = [];
+    let matchedPairs = 0;
+    let totalPairs = 6;
+    let moves = 0;
+    let lockBoard = false;
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    // DOM Elements
+    const gridEl = document.getElementById('game-grid');
+    const levelDisplay = document.getElementById('level-display');
+    const pairsDisplay = document.getElementById('pairs-display');
+    const movesDisplay = document.getElementById('moves-display');
+    const soundToggleBtn = document.getElementById('sound-toggle');
+    const testVoiceBtn = document.getElementById('test-voice-btn');
+    const restartBtn = document.getElementById('restart-btn');
+
+    const spagiModal = document.getElementById('spagi-modal');
+    const closeSpagiModalBtn = document.getElementById('close-spagi-modal');
+    const replaySpagiVoiceBtn = document.getElementById('replay-spagi-voice');
+
+    const levelModal = document.getElementById('level-modal');
+    const levelModalTitle = document.getElementById('level-modal-title');
+    const levelModalText = document.getElementById('level-modal-text');
+    const nextLevelBtn = document.getElementById('next-level-btn');
+    const emojiBg = document.getElementById('emoji-bg');
+
+    // Unlock Audio on First Interaction
+    function unlockAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) {
+          audioCtx = new AudioContext();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+      }
+    }
+
+    document.addEventListener('pointerdown', unlockAudio, { once: true });
+
+    // Web Audio Synthesizer for Sound Effects
+    function playTone(freq, duration, type = 'sine', delay = 0) {
+      if (!soundEnabled) return;
+      unlockAudio();
+      if (!audioCtx) return;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+
+      gain.gain.setValueAtTime(0.14, audioCtx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(audioCtx.currentTime + delay);
+      osc.stop(audioCtx.currentTime + delay + duration);
+    }
+
+    function playFlipSound() {
+      playTone(420, 0.1, 'triangle', 0);
+    }
+
+    function playRegularMatchSound() {
+      playTone(390, 0.16, 'sine', 0);
+      playTone(330, 0.24, 'sine', 0.14);
+    }
+
+    function playSpagiFanfare() {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((note, idx) => {
+        playTone(note, 0.22, 'triangle', idx * 0.1);
+      });
+    }
+
+    // Hebrew Speech Synthesis
+    function speakSpagiCongrats() {
+      if (!soundEnabled) return;
+      unlockAudio();
+
+      const text = 'כל הכבוד! לו קוראים ספגי!';
+
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'he-IL';
+        utterance.rate = 0.95;
+        utterance.pitch = 1.1;
+
+        const voices = window.speechSynthesis.getVoices();
+        const hebrewVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('he'));
+        if (hebrewVoice) {
+          utterance.voice = hebrewVoice;
+        }
+
+        window.speechSynthesis.speak(utterance);
+      }
+    }
+
+    // Background Emoji Rain / Float
+    function spawnBackgroundEmojis(emojiList, count = 26) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const span = document.createElement('span');
+          span.className = 'floating-emoji';
+          span.textContent = emojiList[Math.floor(Math.random() * emojiList.length)];
+          span.style.left = `${Math.random() * 92 + 2}%`;
+          span.style.top = `${Math.random() * 75 + 15}%`;
+          span.style.fontSize = `${2 + Math.random() * 1.6}rem`;
+          emojiBg.appendChild(span);
+
+          setTimeout(() => {
+            span.remove();
+          }, 2900);
+        }, i * 55);
+      }
+    }
+
+    function triggerCryingEmojis() {
+      spawnBackgroundEmojis(['😢', '😭', '😿', '💧'], 24);
+    }
+
+    function triggerHeartEyesEmojis() {
+      spawnBackgroundEmojis(['😍', '🥰', '😻', '💖'], 34);
+    }
+
+    // Shuffle Helper
+    function shuffle(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Initialize Board
+    function startGame(level = 1) {
+      currentLevel = level;
+      totalPairs = level === 1 ? 6 : 10;
+      matchedPairs = 0;
+      moves = 0;
+      flippedCards = [];
+      lockBoard = false;
+
+      spagiModal.classList.remove('active');
+      levelModal.classList.remove('active');
+
+      gridEl.className = `grid level-${level}`;
+      levelDisplay.textContent = level === 1
+        ? 'שלב 1: רגיל (6 זוגות)'
+        : 'שלב 2: קשה (10 זוגות)';
+      updateStats();
+
+      // Always include Shih Tzu (Spagi) + random other animals
+      const spagi = ANIMALS.find(a => a.id === 'shihtzu');
+      const others = shuffle(ANIMALS.filter(a => a.id !== 'shihtzu')).slice(0, totalPairs - 1);
+      const selected = [spagi, ...others];
+
+      const deck = shuffle([...selected, ...selected]);
+
+      gridEl.innerHTML = '';
+      deck.forEach((animal, index) => {
+        const card = document.createElement('div');
+        card.className = 'card' + (animal.isSpagi ? ' spagi-card' : '');
+        card.dataset.id = animal.id;
+        card.dataset.index = index;
+
+        card.innerHTML = `
+          <div class="card-inner">
+            <div class="card-face card-back">
+              <div class="paw-badge">🐾</div>
+            </div>
+            <div class="card-face card-front">
+              <div class="animal-art">${animal.svg}</div>
+              <div class="animal-name">${animal.name}</div>
+            </div>
+          </div>
+        `;
+
+        card.addEventListener('click', () => handleCardClick(card));
+        gridEl.appendChild(card);
+      });
+    }
+
+    function updateStats() {
+      pairsDisplay.textContent = `זוגות: ${matchedPairs} / ${totalPairs}`;
+      movesDisplay.textContent = `מהלכים: ${moves}`;
+    }
+
+    function handleCardClick(card) {
+      if (lockBoard) return;
+      if (card.classList.contains('flipped') || card.classList.contains('matched')) return;
+
+      playFlipSound();
+      card.classList.add('flipped');
+      flippedCards.push(card);
+
+      if (flippedCards.length === 2) {
+        moves++;
+        updateStats();
+        checkForMatch();
+      }
+    }
+
+    function checkForMatch() {
+      const [first, second] = flippedCards;
+      const isMatch = first.dataset.id === second.dataset.id;
+
+      if (isMatch) {
+        first.classList.add('matched');
+        second.classList.add('matched');
+        flippedCards = [];
+        matchedPairs++;
+        updateStats();
+
+        const isSpagi = first.dataset.id === 'shihtzu';
+
+        if (isSpagi) {
+          triggerHeartEyesEmojis();
+          playSpagiFanfare();
+          speakSpagiCongrats();
+          setTimeout(() => {
+            spagiModal.classList.add('active');
+          }, 350);
+        } else {
+          triggerCryingEmojis();
+          playRegularMatchSound();
+          checkWinCondition();
+        }
+      } else {
+        lockBoard = true;
+        setTimeout(() => {
+          first.classList.remove('flipped');
+          second.classList.remove('flipped');
+          flippedCards = [];
+          lockBoard = false;
+        }, 850);
+      }
+    }
+
+    function checkWinCondition() {
+      if (matchedPairs === totalPairs) {
+        setTimeout(() => {
+          if (currentLevel === 1) {
+            levelModalTitle.textContent = 'כל הכבוד! סיימת את השלב הראשון!';
+            levelModalText.textContent = `מצאת את כל 6 הזוגות ב-${moves} מהלכים. מוכנה לאתגר של 10 זוגות?`;
+            nextLevelBtn.textContent = 'עבור לרמה קשה (10 זוגות) 🚀';
+            nextLevelBtn.onclick = () => startGame(2);
+          } else {
+            levelModalTitle.textContent = 'אלופה! ניצחת את כל המשחק!';
+            levelModalText.textContent = `סיימת גם את הרמה הקשה של 10 הזוגות ב-${moves} מהלכים!`;
+            nextLevelBtn.textContent = 'שחק שוב מההתחלה 🔄';
+            nextLevelBtn.onclick = () => startGame(1);
+          }
+          levelModal.classList.add('active');
+        }, 550);
+      }
+    }
+
+    // Event Listeners
+    closeSpagiModalBtn.addEventListener('click', () => {
+      spagiModal.classList.remove('active');
+      checkWinCondition();
+    });
+
+    replaySpagiVoiceBtn.addEventListener('click', () => {
+      speakSpagiCongrats();
+      triggerHeartEyesEmojis();
+    });
+
+    soundToggleBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      soundToggleBtn.textContent = soundEnabled ? '🔊 צלילים פעילים' : '🔇 מושתק';
+    });
+
+    testVoiceBtn.addEventListener('click', () => {
+      speakSpagiCongrats();
+    });
+
+    restartBtn.addEventListener('click', () => {
+      startGame(1);
+    });
+
+    // Ensure voices are loaded
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        window.speechSynthesis.getVoices();
+      };
+    }
+
+    // Start Level 1 on Load
+    startGame(1);
+  </script>
+</body>
+</html>

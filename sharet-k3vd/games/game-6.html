@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>פיפא 27–23 · פתיחת קלפים, אייקונים ו-99 OVR</title>
+  <style>
+    :root {
+      --bg: #080c14;
+      --panel: #111827;
+      --panel-2: #192338;
+      --accent: #00e5a8;
+      --gold: #f5c451;
+      --special: #ff4d8d;
+      --ovr99: #38f2ff;
+      --text: #f5f7fc;
+      --muted: #9aa8c2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1b2844 0%, var(--bg) 62%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+      padding: 18px 22px;
+      background: rgba(17, 24, 39, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+    }
+
+    h1 { margin: 0; font-size: 1.55rem; }
+    .subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+
+    .stats-bar { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .stat-pill {
+      background: var(--panel-2);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .stat-pill strong { color: var(--accent); }
+
+    .global-toggle-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .box {
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .drawer-trigger {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--panel-2);
+      color: var(--text);
+      border: none;
+      padding: 14px 18px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: right;
+    }
+
+    .drawer-trigger:hover {
+      background: #212e4a;
+    }
+
+    .drawer-chevron {
+      font-size: 0.9rem;
+      color: var(--accent);
+      transition: transform 0.2s ease;
+    }
+
+    .drawer-content {
+      padding: 16px 18px;
+      display: none;
+    }
+
+    .drawer-content.open {
+      display: block;
+    }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    button:active { transform: scale(0.97); }
+
+    .era-btn, .filter-btn {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .era-btn.active, .filter-btn.active {
+      background: var(--accent);
+      color: #061510;
+    }
+
+    .open-btn {
+      background: linear-gradient(135deg, var(--gold), #e09f1f);
+      color: #171204;
+      flex: 1;
+      min-width: 130px;
+    }
+
+    .open-btn.icon-pack {
+      background: linear-gradient(135deg, #f3d27a, #b8862d);
+      color: #171204;
+    }
+
+    .open-btn.ovr99-pack {
+      background: linear-gradient(135deg, #38f2ff, #8b5cf6, #ff4d8d);
+      color: #080b14;
+    }
+
+    .secondary-btn {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .pack-stage {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .card {
+      background: linear-gradient(165deg, #2d2512 0%, #141926 55%, #0c1019 100%);
+      border: 2px solid rgba(245, 196, 81, 0.6);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.48);
+      animation: revealCard 0.28s ease;
+      position: relative;
+    }
+
+    .card.icon-card {
+      background: linear-gradient(165deg, #352b14 0%, #1b1828 55%, #0c1019 100%);
+      border-color: rgba(243, 210, 122, 0.85);
+    }
+
+    .card.special-99 {
+      background: linear-gradient(165deg, #103747 0%, #2b1546 55%, #0b0e18 100%);
+      border: 2px solid #38f2ff;
+      box-shadow: 0 0 24px rgba(56, 242, 255, 0.32), 0 14px 34px rgba(255, 77, 141, 0.25);
+    }
+
+    @keyframes revealCard {
+      from { opacity: 0; transform: translateY(12px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+      gap: 6px;
+    }
+
+    .ovr-badge {
+      font-size: 1.75rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--gold);
+    }
+
+    .card.icon-card .ovr-badge { color: #f6d57e; }
+    .card.special-99 .ovr-badge { color: #38f2ff; }
+
+    .pos-badge {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .tags-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .era-pill {
+      font-size: 0.72rem;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--text);
+    }
+
+    .special-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(56, 242, 255, 0.18);
+      color: #7ef7ff;
+      border: 1px solid rgba(56, 242, 255, 0.45);
+    }
+
+    .player-photo-box {
+      width: 112px;
+      height: 112px;
+      margin: 6px auto 10px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      background: #0d121d;
+      display: grid;
+      place-items: center;
+    }
+
+    .player-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+
+    .player-name {
+      text-align: center;
+      font-size: 1.04rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .player-details {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--muted);
+      gap: 6px;
+    }
+
+    .club-section {
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .club-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .club-item {
+      background: var(--panel-2);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .empty-msg {
+      color: var(--muted);
+      text-align: center;
+      padding: 24px 12px;
+      grid-column: 1 / -1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>פיפא 27 עד פיפא 23 · פתיחת קלפים, אייקונים ו-99</h1>
+        <div class="subtitle">לחץ על כל תפריט כדי לפתוח או לסגור את הכפתורים שבו</div>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-pill">חבילות: <strong id="packsOpened">0</strong></div>
+        <div class="stat-pill">קלפים במועדון: <strong id="clubCount">0</strong></div>
+        <div class="stat-pill">קלפי 99: <strong id="count99">0</strong></div>
+        <div class="stat-pill">אוברול שיא: <strong id="bestOvr">-</strong></div>
+      </div>
+    </header>
+
+    <div class="global-toggle-bar">
+      <button class="secondary-btn" onclick="setAllDrawers(true)">פתח את כל הכפתורים</button>
+      <button class="secondary-btn" onclick="setAllDrawers(false)">סגור את כל הכפתורים</button>
+    </div>
+
+    <section class="controls">
+      <div class="box">
+        <button class="drawer-trigger" onclick="toggleDrawer('eraDrawer', 'eraChevron')" aria-expanded="true">
+          <span>כפתורי בחירת עונה (FIFA 27–23)</span>
+          <span class="drawer-chevron" id="eraChevron">▼</span>
+        </button>
+        <div class="drawer-content open" id="eraDrawer">
+          <div class="btn-row" id="eraButtons"></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <button class="drawer-trigger" onclick="toggleDrawer('packDrawer', 'packChevron')" aria-expanded="true">
+          <span>כפתורי פתיחת חבילות והפתעות 99</span>
+          <span class="drawer-chevron" id="packChevron">▼</span>
+        </button>
+        <div class="drawer-content open" id="packDrawer">
+          <div class="btn-row">
+            <button class="open-btn" onclick="openPack(5, 'mixed')">חבילת 5 קלפים</button>
+            <button class="open-btn icon-pack" onclick="openPack(3, 'icon')">חבילת אייקונים (3)</button>
+            <button class="open-btn ovr99-pack" onclick="openPack(3, 'surprise99')">חבילת 99 הפתעה (3)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pack-stage" id="packStage"></section>
+
+    <section class="club-section">
+      <button class="drawer-trigger" onclick="toggleDrawer('clubDrawer', 'clubChevron')" aria-expanded="true">
+        <span>המועדון שלי וכפתורי סינון</span>
+        <span class="drawer-chevron" id="clubChevron">▼</span>
+      </button>
+      <div class="drawer-content open" id="clubDrawer">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <div class="btn-row" id="filterButtons"></div>
+          <button class="secondary-btn" onclick="clearClub()">נקה מועדון</button>
+        </div>
+        <div class="club-list" id="clubList"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const ERAS = ["FIFA 27", "FIFA 26", "FIFA 25", "FIFA 24", "FIFA 23"];
+    const FILTERS = [
+      { id: "all", label: "הכל" },
+      { id: "99", label: "דירוג 99" },
+      { id: "icon", label: "אייקונים" },
+      { id: "ATT", label: "התקפה" },
+      { id: "MID", label: "קישור" },
+      { id: "DEF", label: "הגנה" },
+      { id: "GK", label: "שוערים" }
+    ];
+
+    const SPECIAL_99_TYPES = [
+      "99 ICON MOMENT",
+      "99 FUTTIES",
+      "99 TOTS",
+      "99 TOTY"
+    ];
+
+    const REAL_PHOTOS = {
+      "קיליאן אמבפה": "https://upload.wikimedia.org/wikipedia/commons/9/95/Kylian_Mbappe_France_v_Senegal_16_June_2026-391_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "ארלינג הולאנד": "https://www.mancity.com/meta/media/gswbvotm/erling-haaland-electric-bl.png",
+      "אלכסיה פוטייאס": "https://cdn.prod.website-files.com/64fed8314c34da2363cb69d7/64fed8314c34da2363cb8470_ALEXIA%20PUTELLAS_GRANA_0518%201.png",
+      "לאמין ימאל": "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcRcoBz-kS4zZY0UBFDOQlY6gEgd5YIa1Zx8R41g7IuV6UhrqBJPBBU6TDc7QELzAoZKHQKWveiOstP1AyA",
+      "הארי קיין": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Harry_Kane_England_v_Ghana_23_June_2026-024_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "ג'וד בלינגהאם": "https://publish.realmadrid.com/content/dam/portals/realmadrid-com/es-es/sports/football/3kq9cckrnlogidldtdie2fkbl/players/jude-bellingham/assets/BELLINGHAM_POSE_1500X2000.png",
+      "רודרי": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Rodri_Argentina_v_Spain_19_July_2026-187_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "פדרי": "https://www.fcbarcelona.com/photo-resources/2026/07/21/02b47c57-d919-47b7-8e39-d744c58c68dd/08-Pedri.png?width=670&height=790",
+      "עוסמאן דמבלה": "https://b.fssta.com/uploads/application/soccer/headshots/39732.png",
+      "טיבו קורטואה": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Thibaut_Courtois_Belgium_v_USA_6_July_2026-076_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "ויטיניה": "https://b.fssta.com/uploads/application/soccer/headshots/73057.png",
+      "מייקל אוליסה": "https://upload.wikimedia.org/wikipedia/commons/0/04/Michael_Olise_France_v_Senegal_16_June_2026-307_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "אייטנה בונמאטי": "https://www.acnur.org/sites/default/files/styles/de2e/public/legacy-images/6374f90a4.jpg",
+      "ליונל מסי": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "ויניסיוס ג'וניור": "https://publish.realmadrid.com/content/dam/portals/realmadrid-com/es-es/sports/football/3kq9cckrnlogidldtdie2fkbl/players/vinicius-paixao-de-oliveira-junior-/assets/VINI_POSE_1500X2000.png",
+      "ברונו פרננדש": "https://dynamic-crop-cdn.scoreplay.io/472/4896330/media_102559977_102167101.jpg?fmt=webp&f=center&w=720&h=981",
+      "ג'אנלואיג'י דונארומה": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Norway_Italy_-_June_2025_A_17_%28Gianluigi_Donnarumma%29.jpg/960px-Norway_Italy_-_June_2025_A_17_%28Gianluigi_Donnarumma%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+      "חוויצ'ה קווארצחליה": "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcQjJrralNxn0EGazD4rDI2dR-gCdgTtKICxkfavnNo_C8bhoL82KOHk9LrNsQ2qxSWFBibEOCXdhKwU3iw",
+      "גבריאל מגאלייאס": "https://sportal365images.com/process/smp-images-production/ballondor.com-en/06092026/1f01e518-7266-4ac9-98bf-183a4c279970.jpg?operations=crop(0:0:3042:2028),fit(1920:)&format=webp",
+      "נונו מנדש": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Nuno_Mendes_Croatia_v_Portugal_2_July_2026-135_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "ויליאן פאצ'ו": "https://b.fssta.com/uploads/application/soccer/headshots/75114.png",
+      "קרוליין גראהם הנסן": "https://haxthaus.com/wp-content/uploads/2024/01/Caro-Graham-Hansen-1.jpeg",
+      "וירג'יל ואן דייק": "https://www.planetsport.com/image-library/land/1200/1222185_virgil-van-dijk-jan24.webp",
+      "ג'ושוע קימיך": "https://img.fcbayern.com/image/upload/f_auto/q_auto/t_cms-16x9-seo/v1785247529/cms/public/images/fcbayern-com/players/spielerportraits/ganzkoerper/joshua_kimmich.png",
+      "אשרף חכימי": "https://upload.wikimedia.org/wikipedia/commons/3/36/Achraf_Hakimi_Morocco_v_Norway_7_June_2026-32.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "ראפיניה": "https://www.fcbarcelona.com/photo-resources/2026/07/21/52cf522f-f115-4e64-8b22-6979d3687fae/11-Raphinha-RED.jpg?width=1200&height=750",
+      "דקלן רייס": "https://assets.arsenal.com/prod/images/square_1000_1000/ba8ef1095384-arsenalmenssquad262741declan-rice.png",
+      "ויליאם סאליבה": "https://assets.arsenal.com/prod/images/square_1000_1000/acb476e282e8-2-william-saliba.png",
+      "יאן אובלק": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Jan_Oblak_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "ז'ואאו נבש": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Joao_Neves_Croatia_v_Portugal_2_July_2026-102_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "לואיס דיאס": "https://b.fssta.com/uploads/application/soccer/headshots/57797.png",
+      "דויד ראיה": "https://upload.wikimedia.org/wikipedia/commons/8/8a/David_Raya_Argentina_v_Spain_19_July_2026-003_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "פדריקו ואלוורדה": "https://publish.realmadrid.com/content/dam/portals/realmadrid-com/es-es/sports/football/3kq9cckrnlogidldtdie2fkbl/players/federico-santiago-valverde-dipetta/assets/VALVERDE_POSE_1500X2000.png",
+      "לאוטרו מרטינס": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Lautaro_Martinez_Argentina_v_Spain_19_July_2026-049_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "ג'מאל מוסיאלה": "https://upload.wikimedia.org/wikipedia/commons/4/44/Jamal_Musiala_Ecuador_v_Germany_25_June_2026-174_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "פרנקי דה יונג": "https://www.fcbarcelona.com/photo-resources/2026/07/21/3aefde9a-9253-46c3-a88a-c4cb647a4869/21-De_Jong.png?width=670&height=790",
+      "ניקולו בארלה": "https://upload.wikimedia.org/wikipedia/commons/3/33/Nicol%C3%B2_Barella_in_2021_%28cropped_2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "רובן דיאש": "https://b.fssta.com/uploads/application/soccer/headshots/42417.vresize.350.350.medium.2.png",
+      "מרקיניוס": "https://media.psg.fr/image/upload/v1782835084/Marquinhos-Card-2627_uwlcep.png",
+      "חוליאן אלברס": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Julian_Alvarez_Argentina_v_Spain_19_July_2026-052_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "פאולו מאלדיני": "https://footballmakeshistory.eu/wp-content/uploads/2022/12/Paolo-Maldini-1920x1280-1.jpg",
+      "פרנץ בקנבאואר": "https://upload.wikimedia.org/wikipedia/commons/5/56/Franz_Beckenbauer_%281975%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "לב יאשין": "https://footballmakeshistory.eu/wp-content/uploads/2022/12/Lev-Yashin-585x775.jpg",
+      "קרלוס אלברטו": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Carlos_alberto_cosmos.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "קאפו": "https://i0.wp.com/thesefootballtimes.co/wp-content/uploads/2017/10/cafu.jpg?fit=1800%2C1261&ssl=1",
+      "רוברטו קרלוס": "https://upload.wikimedia.org/wikipedia/commons/a/a8/LS3_1288_%2853332367864%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "פאביו קנבארו": "https://cdn.britannica.com/98/98198-050-BE9E1B18/Fabio-Cannavaro-Of-Italy-Holds-The-World-Cup-Trophy-Following-His-Team-Victory-In-A-Penalty-Shootout-At-2006-FIFA-World-Cup-Final-Match-Between-Italy-And-France.jpg",
+      "פרנקו בארזי": "https://i0.wp.com/thesefootballtimes.co/wp-content/uploads/2019/07/baresi.jpg?fit=2731%2C2009&ssl=1",
+      "אלסנדרו נסטה": "https://cdn.displate.com/artwork/270x380/2026-02-20/3aa0398b-a37b-4611-9e28-e8a87ade9426.jpg",
+      "ריו פרדיננד": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Web_Summit_2015_-_Dublin%2C_Ireland_-_22183056474_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "פטר שמייכל": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Peter_Schmeichel_2012-01-25_001.jpg/960px-Peter_Schmeichel_2012-01-25_001.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+      "איקר קסיאס": "https://publish.realmadrid.com/content/dam/portals/realmadrid-com/es-es/sports/football/legendary-players/iker-casillas-fernandez/assets/1330347659219.jpg",
+      "ג'אנלואיג'י בופון": "https://b.fssta.com/uploads/application/soccer/headshots/1368.png",
+      "פיליפ לאם": "https://img.fcbayern.com/image/upload/f_auto/q_auto/t_cms-1x1-seo/v1601358209/cms/public/images/fcbayern-com/homepage/club/historie/hall-of-fame/lahm_ima_250513.jpg",
+      "דייגו מראדונה": "https://upload.wikimedia.org/wikipedia/commons/4/48/Argentina_celebrando_copa_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "זינדין זידאן": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Zinedine_Zidane_by_Tasnim_03.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "רונאלדיניו": "https://miro.medium.com/v2/resize:fit:1400/1*3A3CMZOoaHJuCFaKjVYf0A.jpeg",
+      "יוהאן קרויף": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Johan_Cruijff_%281974%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "אנדרס אינייסטה": "https://i0.wp.com/thesefootballtimes.co/wp-content/uploads/2015/10/379100_andres_iniesta.jpg?fit=2048%2C1486&ssl=1",
+      "צ'אבי הרננדס": "https://www.fcbarcelona.com/photo-resources/2019/03/12/62f67c7f-28fa-49d4-aa5f-9a0502c46c41/znYiAFfh.jpg?width=1200&height=750",
+      "לותר מתאוס": "https://img.fcbayern.com/image/upload/f_auto/q_auto/t_cms-1x1-seo/v1601358185/cms/public/images/fcbayern-com/homepage/club/historie/hall-of-fame/matthaeus_ima_070594.jpg",
+      "אנדראה פירלו": "https://upload.wikimedia.org/wikipedia/commons/6/6e/20150616_-_Portugal_-_Italie_-_Gen%C3%A8ve_-_Andrea_Pirlo_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "קאקה": "https://assets.realmadrid.com/is/image/realmadrid/1422962758142?$Mobile$&fit=wrap&wid=312",
+      "פטריק ויירה": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Patrick_Vieira_NYCFC_%28cropped%29.JPG?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "רוד חוליט": "https://footballmakeshistory.eu/wp-content/uploads/2022/12/Ruud-Gullit-585x775.jpg",
+      "סטיבן ג'רארד": "https://static.wikia.nocookie.net/liverpoolfc/images/d/db/Gerrard.jpg/revision/latest?cb=20210304151942",
+      "פרנק למפארד": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Frank_Lampard_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "דייוויד בקהאם": "http://graficona.com/cdn/shop/files/DavidBeckhamcopy_b7d3e917-cbba-4e7b-984b-d8f89b4af089.jpg?v=1703565355",
+      "פלה": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Pele_con_brasil_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "רונאלדו נזאריו": "https://upload.wikimedia.org/wikipedia/commons/3/36/12.12.2025_%E2%80%93_Cerim%C3%B4nia_de_lan%C3%A7amento_do_SBT_News_-_54980664160_%28cropped2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "גארינצ'ה": "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcTNd3JdOm9SO4C2XyvqQaVTPIozFrA-aYbrjpN2uMCCCuyuSaDWE8cefqPiEObRmJ0dVMhjwAG7H7iVS0g",
+      "פרנץ פושקאש": "https://cdn.britannica.com/32/171432-050-232FFA94/Ferenc-Puskas-1971.jpg",
+      "גרד מולר": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Gerd_M%C3%BCller_c1973_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "תיירי הנרי": "https://i0.wp.com/thesefootballtimes.co/wp-content/uploads/2016/02/henry.jpg?fit=1600%2C1126&ssl=1",
+      "מרקו ואן באסטן": "https://i.etsystatic.com/26058019/r/il/15f466/7709662550/il_570xN.7709662550_sn11.jpg",
+      "ג'ורג' בסט": "https://upload.wikimedia.org/wikipedia/commons/a/a5/George_best_1976.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+      "אוזביו": "https://static.independent.co.uk/s3fs-public/thumbnails/image/2012/03/26/18/Pg-69s-benfica-getty.jpg",
+      "אריק קנטונה": "https://cdn.displate.com/artwork/270x380/2024-12-14/34efe16f-554e-40e2-b219-d4e0b62ffbda.jpg",
+      "דידייה דרוגבה": "https://dotorg.brightspotcdn.com/fc/b7/2ac3a73b4f21a716520d68e8bd14/didier-drogba.jpg",
+      "גארת' בייל": "https://assets.realmadrid.com/is/image/realmadrid/1330782131022?$Mobile$&fit=wrap&wid=312"
+    };
+
+    const SEASON_PLAYERS = [
+      { name: "קיליאן אמבפה", pos: "ST", club: "ריאל מדריד", nation: "צרפת", ovr: 91, isIcon: false },
+      { name: "ארלינג הולאנד", pos: "ST", club: "מנצ'סטר סיטי", nation: "נורווגיה", ovr: 91, isIcon: false },
+      { name: "אלכסיה פוטייאס", pos: "CM", club: "לונדון סיטי", nation: "ספרד", ovr: 91, isIcon: false },
+      { name: "לאמין ימאל", pos: "RW", club: "ברצלונה", nation: "ספרד", ovr: 90, isIcon: false },
+      { name: "הארי קיין", pos: "ST", club: "באיירן מינכן", nation: "אנגליה", ovr: 90, isIcon: false },
+      { name: "ג'וד בלינגהאם", pos: "CAM", club: "ריאל מדריד", nation: "אנגליה", ovr: 90, isIcon: false },
+      { name: "רודרי", pos: "CDM", club: "ברצלונה", nation: "ספרד", ovr: 90, isIcon: false },
+      { name: "פדרי", pos: "CM", club: "ברצלונה", nation: "ספרד", ovr: 90, isIcon: false },
+      { name: "עוסמאן דמבלה", pos: "ST", club: "פריז סן ז'רמן", nation: "צרפת", ovr: 90, isIcon: false },
+      { name: "טיבו קורטואה", pos: "GK", club: "ריאל מדריד", nation: "בלגיה", ovr: 90, isIcon: false },
+      { name: "ויטיניה", pos: "CM", club: "פריז סן ז'רמן", nation: "פורטוגל", ovr: 90, isIcon: false },
+      { name: "מייקל אוליסה", pos: "RM", club: "באיירן מינכן", nation: "צרפת", ovr: 90, isIcon: false },
+      { name: "אייטנה בונמאטי", pos: "CM", club: "ברצלונה", nation: "ספרד", ovr: 90, isIcon: false },
+      { name: "ליונל מסי", pos: "CAM", club: "אינטר מיאמי", nation: "ארגנטינה", ovr: 89, isIcon: false },
+      { name: "ויניסיוס ג'וניור", pos: "LW", club: "ריאל מדריד", nation: "ברזיל", ovr: 89, isIcon: false },
+      { name: "ברונו פרננדש", pos: "CAM", club: "מנצ'סטר יונייטד", nation: "פורטוגל", ovr: 89, isIcon: false },
+      { name: "ג'אנלואיג'י דונארומה", pos: "GK", club: "מנצ'סטר סיטי", nation: "איטליה", ovr: 89, isIcon: false },
+      { name: "חוויצ'ה קווארצחליה", pos: "LW", club: "פריז סן ז'רמן", nation: "גאורגיה", ovr: 89, isIcon: false },
+      { name: "גבריאל מגאלייאס", pos: "CB", club: "ארסנל", nation: "ברזיל", ovr: 89, isIcon: false },
+      { name: "נונו מנדש", pos: "LB", club: "פריז סן ז'רמן", nation: "פורטוגל", ovr: 89, isIcon: false },
+      { name: "ויליאן פאצ'ו", pos: "CB", club: "פריז סן ז'רמן", nation: "אקוודור", ovr: 89, isIcon: false },
+      { name: "קרוליין גראהם הנסן", pos: "RW", club: "ברצלונה", nation: "נורווגיה", ovr: 89, isIcon: false },
+      { name: "וירג'יל ואן דייק", pos: "CB", club: "ליברפול", nation: "הולנד", ovr: 88, isIcon: false },
+      { name: "ג'ושוע קימיך", pos: "CDM", club: "באיירן מינכן", nation: "גרמניה", ovr: 88, isIcon: false },
+      { name: "אשרף חכימי", pos: "RB", club: "פריז סן ז'רמן", nation: "מרוקו", ovr: 88, isIcon: false },
+      { name: "ראפיניה", pos: "LW", club: "ברצלונה", nation: "ברזיל", ovr: 88, isIcon: false },
+      { name: "דקלן רייס", pos: "CDM", club: "ארסנל", nation: "אנגליה", ovr: 88, isIcon: false },
+      { name: "ויליאם סאליבה", pos: "CB", club: "ארסנל", nation: "צרפת", ovr: 88, isIcon: false },
+      { name: "יאן אובלק", pos: "GK", club: "אתלטיקו מדריד", nation: "סלובניה", ovr: 88, isIcon: false },
+      { name: "ז'ואאו נבש", pos: "CM", club: "פריז סן ז'רמן", nation: "פורטוגל", ovr: 88, isIcon: false },
+      { name: "לואיס דיאס", pos: "LM", club: "באיירן מינכן", nation: "קולומביה", ovr: 88, isIcon: false },
+      { name: "דויד ראיה", pos: "GK", club: "ארסנל", nation: "ספרד", ovr: 88, isIcon: false },
+      { name: "פדריקו ואלוורדה", pos: "CM", club: "ריאל מדריד", nation: "אורוגוואי", ovr: 87, isIcon: false },
+      { name: "לאוטרו מרטינס", pos: "ST", club: "אינטר מילאנו", nation: "ארגנטינה", ovr: 87, isIcon: false },
+      { name: "ג'מאל מוסיאלה", pos: "CAM", club: "באיירן מינכן", nation: "גרמניה", ovr: 87, isIcon: false },
+      { name: "פרנקי דה יונג", pos: "CM", club: "ברצלונה", nation: "הולנד", ovr: 87, isIcon: false },
+      { name: "ניקולו בארלה", pos: "CM", club: "אינטר מילאנו", nation: "איטליה", ovr: 87, isIcon: false },
+      { name: "רובן דיאש", pos: "CB", club: "מנצ'סטר סיטי", nation: "פורטוגל", ovr: 87, isIcon: false },
+      { name: "מרקיניוס", pos: "CB", club: "פריז סן ז'רמן", nation: "ברזיל", ovr: 87, isIcon: false },
+      { name: "חוליאן אלברס", pos: "ST", club: "אתלטיקו מדריד", nation: "ארגנטינה", ovr: 86, isIcon: false }
+    ];
+
+    const ICON_PLAYERS = [
+      { name: "פאולו מאלדיני", pos: "CB / LB", club: "ICON", nation: "איטליה", ovr: 92, isIcon: true },
+      { name: "פרנץ בקנבאואר", pos: "CB / CDM", club: "ICON", nation: "גרמניה", ovr: 93, isIcon: true },
+      { name: "לב יאשין", pos: "GK", club: "ICON", nation: "רוסיה", ovr: 92, isIcon: true },
+      { name: "קרלוס אלברטו", pos: "RB", club: "ICON", nation: "ברזיל", ovr: 91, isIcon: true },
+      { name: "קאפו", pos: "RB", club: "ICON", nation: "ברזיל", ovr: 91, isIcon: true },
+      { name: "רוברטו קרלוס", pos: "LB", club: "ICON", nation: "ברזיל", ovr: 90, isIcon: true },
+      { name: "פאביו קנבארו", pos: "CB", club: "ICON", nation: "איטליה", ovr: 91, isIcon: true },
+      { name: "פרנקו בארזי", pos: "CB", club: "ICON", nation: "איטליה", ovr: 91, isIcon: true },
+      { name: "אלסנדרו נסטה", pos: "CB", club: "ICON", nation: "איטליה", ovr: 89, isIcon: true },
+      { name: "ריו פרדיננד", pos: "CB", club: "ICON", nation: "אנגליה", ovr: 88, isIcon: true },
+      { name: "פטר שמייכל", pos: "GK", club: "ICON", nation: "דנמרק", ovr: 89, isIcon: true },
+      { name: "איקר קסיאס", pos: "GK", club: "ICON", nation: "ספרד", ovr: 90, isIcon: true },
+      { name: "ג'אנלואיג'י בופון", pos: "GK", club: "ICON", nation: "איטליה", ovr: 91, isIcon: true },
+      { name: "פיליפ לאם", pos: "RB / CDM", club: "ICON", nation: "גרמניה", ovr: 89, isIcon: true },
+      { name: "דייגו מראדונה", pos: "CAM / ST", club: "ICON", nation: "ארגנטינה", ovr: 95, isIcon: true },
+      { name: "זינדין זידאן", pos: "CAM / CM", club: "ICON", nation: "צרפת", ovr: 94, isIcon: true },
+      { name: "רונאלדיניו", pos: "LW / CAM", club: "ICON", nation: "ברזיל", ovr: 93, isIcon: true },
+      { name: "יוהאן קרויף", pos: "CAM / ST", club: "ICON", nation: "הולנד", ovr: 93, isIcon: true },
+      { name: "אנדרס אינייסטה", pos: "CM / CAM", club: "ICON", nation: "ספרד", ovr: 92, isIcon: true },
+      { name: "צ'אבי הרננדס", pos: "CM", club: "ICON", nation: "ספרד", ovr: 91, isIcon: true },
+      { name: "לותר מתאוס", pos: "CM / CDM", club: "ICON", nation: "גרמניה", ovr: 90, isIcon: true },
+      { name: "אנדראה פירלו", pos: "CM / CDM", club: "ICON", nation: "איטליה", ovr: 90, isIcon: true },
+      { name: "קאקה", pos: "CAM", club: "ICON", nation: "ברזיל", ovr: 89, isIcon: true },
+      { name: "פטריק ויירה", pos: "CDM / CM", club: "ICON", nation: "צרפת", ovr: 88, isIcon: true },
+      { name: "רוד חוליט", pos: "CM / CAM", club: "ICON", nation: "הולנד", ovr: 90, isIcon: true },
+      { name: "סטיבן ג'רארד", pos: "CM", club: "ICON", nation: "אנגליה", ovr: 88, isIcon: true },
+      { name: "פרנק למפארד", pos: "CM", club: "ICON", nation: "אנגליה", ovr: 87, isIcon: true },
+      { name: "דייוויד בקהאם", pos: "RM / CM", club: "ICON", nation: "אנגליה", ovr: 88, isIcon: true },
+      { name: "פלה", pos: "CAM / ST", club: "ICON", nation: "ברזיל", ovr: 95, isIcon: true },
+      { name: "רונאלדו נזאריו", pos: "ST", club: "ICON", nation: "ברזיל", ovr: 94, isIcon: true },
+      { name: "גארינצ'ה", pos: "RW", club: "ICON", nation: "ברזיל", ovr: 93, isIcon: true },
+      { name: "פרנץ פושקאש", pos: "ST", club: "ICON", nation: "הונגריה", ovr: 92, isIcon: true },
+      { name: "גרד מולר", pos: "ST", club: "ICON", nation: "גרמניה", ovr: 92, isIcon: true },
+      { name: "תיירי הנרי", pos: "ST / LW", club: "ICON", nation: "צרפת", ovr: 91, isIcon: true },
+      { name: "מרקו ואן באסטן", pos: "ST", club: "ICON", nation: "הולנד", ovr: 91, isIcon: true },
+      { name: "ג'ורג' בסט", pos: "RW", club: "ICON", nation: "צפון אירלנד", ovr: 90, isIcon: true },
+      { name: "אוזביו", pos: "ST", club: "ICON", nation: "פורטוגל", ovr: 91, isIcon: true },
+      { name: "אריק קנטונה", pos: "ST / CAM", club: "ICON", nation: "צרפת", ovr: 89, isIcon: true },
+      { name: "דידייה דרוגבה", pos: "ST", club: "ICON", nation: "חוף השנהב", ovr: 89, isIcon: true },
+      { name: "גארת' בייל", pos: "RW", club: "ICON", nation: "ויילס", ovr: 88, isIcon: true }
+    ];
+
+    function toggleDrawer(contentId, chevronId) {
+      const content = document.getElementById(contentId);
+      const chevron = document.getElementById(chevronId);
+      const isOpen = content.classList.toggle("open");
+      chevron.textContent = isOpen ? "▼" : "▶";
+    }
+
+    function setAllDrawers(open) {
+      const pairs = [
+        ["eraDrawer", "eraChevron"],
+        ["packDrawer", "packChevron"],
+        ["clubDrawer", "clubChevron"]
+      ];
+      pairs.forEach(([contentId, chevronId]) => {
+        const content = document.getElementById(contentId);
+        const chevron = document.getElementById(chevronId);
+        content.classList.toggle("open", open);
+        chevron.textContent = open ? "▼" : "▶";
+      });
+    }
+
+    function generateFallbackAvatar(player) {
+      const palette = player.is99
+        ? ["#0e7490", "#6d28d9", "#be185d"]
+        : player.isIcon
+          ? ["#7c5812", "#4c3610", "#2f220b"]
+          : ["#1f4e78", "#6a1b4d", "#1e5631", "#6d3b07", "#3b2868", "#0f4c5c"];
+
+      let hash = 0;
+      for (let i = 0; i < player.name.length; i++) {
+        hash = player.name.charCodeAt(i) + ((hash << 5) - hash);
+      }
+      const c1 = palette[Math.abs(hash) % palette.length];
+      const c2 = "#0b0f19";
+      const initials = player.name.split(" ").map(w => w[0]).join("").slice(0, 2);
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="100%" stop-color="${c2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="200" height="200" fill="url(#g)"/>
+          <circle cx="100" cy="74" r="34" fill="rgba(255,255,255,0.22)"/>
+          <path d="M40 174 C40 130, 160 130, 160 174 Z" fill="rgba(255,255,255,0.22)"/>
+          <text x="100" y="190" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="22" font-weight="bold">${initials}</text>
+        </svg>
+      `;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg.trim());
+    }
+
+    function getPlayerImage(player) {
+      return REAL_PHOTOS[player.name] || generateFallbackAvatar(player);
+    }
+
+    let selectedEra = "FIFA 27";
+    let selectedFilter = "all";
+    let packsOpened = 0;
+    let club = [];
+
+    function initEraButtons() {
+      const wrap = document.getElementById("eraButtons");
+      wrap.innerHTML = "";
+      ERAS.forEach(era => {
+        const btn = document.createElement("button");
+        btn.className = "era-btn" + (era === selectedEra ? " active" : "");
+        btn.textContent = era;
+        btn.onclick = () => {
+          selectedEra = era;
+          initEraButtons();
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function initFilterButtons() {
+      const wrap = document.getElementById("filterButtons");
+      wrap.innerHTML = "";
+      FILTERS.forEach(f => {
+        const btn = document.createElement("button");
+        btn.className = "filter-btn" + (f.id === selectedFilter ? " active" : "");
+        btn.textContent = f.label;
+        btn.onclick = () => {
+          selectedFilter = f.id;
+          initFilterButtons();
+          updateStatsAndClub();
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function getEraOffset(era) {
+      return {
+        "FIFA 27": 0,
+        "FIFA 26": 0,
+        "FIFA 25": -1,
+        "FIFA 24": -1,
+        "FIFA 23": -2
+      }[era] ?? 0;
+    }
+
+    function drawCard(era, packMode) {
+      const offset = getEraOffset(era);
+      let basePool;
+
+      if (packMode === "icon") {
+        basePool = ICON_PLAYERS;
+      } else if (packMode === "surprise99") {
+        basePool = [...ICON_PLAYERS, ...SEASON_PLAYERS];
+      } else {
+        basePool = Math.random() < 0.35 ? ICON_PLAYERS : SEASON_PLAYERS;
+      }
+
+      const raw = basePool[Math.floor(Math.random() * basePool.length)];
+      let ovr = raw.isIcon ? raw.ovr : Math.min(99, Math.max(80, raw.ovr + offset));
+      if (!raw.isIcon && era === "FIFA 23" && raw.name === "ליונל מסי") ovr = 91;
+      if (!raw.isIcon && era === "FIFA 23" && raw.name === "לאמין ימאל") ovr = 80;
+
+      const chance99 = packMode === "surprise99" ? 0.55 : 0.08;
+      const is99 = Math.random() < chance99;
+      let specialLabel = "";
+
+      if (is99) {
+        ovr = 99;
+        specialLabel = SPECIAL_99_TYPES[Math.floor(Math.random() * SPECIAL_99_TYPES.length)];
+      } else if (raw.isIcon) {
+        specialLabel = "ICON";
+      } else if (Math.random() < 0.16) {
+        ovr = Math.min(98, ovr + 3);
+        specialLabel = "SPECIAL";
+      }
+
+      return {
+        ...raw,
+        ovr,
+        era,
+        is99,
+        specialLabel
+      };
+    }
+
+    function renderRevealedCard(player) {
+      const cardClass = player.is99
+        ? "card special-99"
+        : player.isIcon
+          ? "card icon-card"
+          : "card";
+
+      const photoSrc = getPlayerImage(player);
+      const fallbackSrc = generateFallbackAvatar(player);
+
+      return `
+        <article class="${cardClass}">
+          <div class="card-header">
+            <div>
+              <div class="ovr-badge">${player.ovr}</div>
+              <div class="pos-badge">${player.pos}</div>
+            </div>
+            <div class="tags-col">
+              <span class="era-pill">${player.era}</span>
+              ${player.specialLabel ? `<span class="special-tag">${player.specialLabel}</span>` : ""}
+            </div>
+          </div>
+          <div class="player-photo-box">
+            <img src="${photoSrc}" alt="${player.name}" onerror="this.onerror=null; this.src='${fallbackSrc}';" />
+          </div>
+          <div class="player-name">${player.name}</div>
+          <div class="player-details">
+            <span>${player.club}</span>
+            <span>${player.nation}</span>
+          </div>
+        </article>
+      `;
+    }
+
+    function openPack(count, packMode) {
+      const stage = document.getElementById("packStage");
+      const pulled = [];
+
+      for (let i = 0; i < count; i++) {
+        const card = drawCard(selectedEra, packMode);
+        pulled.push(card);
+        club.push({ ...card, id: Date.now() + "-" + i + "-" + Math.random() });
+      }
+
+      packsOpened += 1;
+      stage.innerHTML = pulled.map(renderRevealedCard).join("");
+      updateStatsAndClub();
+    }
+
+    function clearClub() {
+      club = [];
+      updateStatsAndClub();
+    }
+
+    function matchesFilter(p, filter) {
+      if (filter === "all") return true;
+      if (filter === "99") return p.ovr === 99;
+      if (filter === "icon") return p.isIcon;
+      if (filter === "GK") return p.pos.includes("GK");
+      if (filter === "DEF") return ["CB", "LB", "RB"].some(code => p.pos.includes(code));
+      if (filter === "MID") return ["CM", "CAM", "CDM", "LM", "RM"].some(code => p.pos.includes(code));
+      if (filter === "ATT") return ["ST", "LW", "RW"].some(code => p.pos.includes(code));
+      return true;
+    }
+
+    function updateStatsAndClub() {
+      document.getElementById("packsOpened").textContent = packsOpened;
+      document.getElementById("clubCount").textContent = club.length;
+      document.getElementById("count99").textContent = club.filter(p => p.ovr === 99).length;
+
+      const sorted = [...club].sort((a, b) => b.ovr - a.ovr);
+      document.getElementById("bestOvr").textContent = sorted.length ? sorted[0].ovr : "-";
+
+      const filtered = sorted.filter(p => matchesFilter(p, selectedFilter));
+      const clubEl = document.getElementById("clubList");
+
+      if (!filtered.length) {
+        clubEl.innerHTML = `<div class="empty-msg">אין קלפים תואמים לסינון שנבחר. פתח חבילה כדי לאסוף שחקנים!</div>`;
+        return;
+      }
+
+      clubEl.innerHTML = filtered.map(p => `
+        <div class="club-item">
+          <div>
+            <strong>${p.name}</strong><br />
+            <small style="color: var(--muted);">${p.pos} · ${p.club}${p.specialLabel ? " · " + p.specialLabel : ""}</small>
+          </div>
+          <span style="font-weight:900; color: ${p.ovr === 99 ? "#38f2ff" : p.isIcon ? "#f6d57e" : "var(--gold)"}; font-size:1.15rem;">${p.ovr}</span>
+        </div>
+      `).join("");
+    }
+
+    initEraButtons();
+    initFilterButtons();
+    updateStatsAndClub();
+    openPack(5, "mixed");
+  </script>
+</body>
+</html>

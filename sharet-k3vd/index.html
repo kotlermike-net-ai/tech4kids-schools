@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תוצרי תלמידים - שרת קריית אונו | Tech4Kids</title>
+<meta name="description" content="תלמידי שכבת ו' בבית ספר שרת בנו 7 משחקים בעזרת בינה מלאכותית, למדו יסודות סייבר ולמדו לזהות פייק ניוז. מוזמנים לשחק.">
+<meta name="theme-color" content="#0d2b4d">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="Tech4Kids">
+<meta property="og:title" content="תוצרי תלמידים - שרת קריית אונו | Tech4Kids">
+<meta property="og:description" content="תלמידי שכבת ו' בבית ספר שרת בנו 7 משחקים בעזרת בינה מלאכותית, למדו יסודות סייבר ולמדו לזהות פייק ניוז. מוזמנים לשחק.">
+<meta property="og:image" content="https://kotlermike-net-ai.github.io/tech4kids-schools/assets/og-tech4kids.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://kotlermike-net-ai.github.io/tech4kids-schools/sharet-k3vd/">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#fbf3e6;
+  --paper:#fffaf2;
+  --ink:#12263f;
+  --ink-soft:#43566f;
+  --navy:#0d2b4d;
+  --navy-2:#163a63;
+  --navy-line:#2d5684;
+  --on-navy:#c9d6e8;
+  --coin:#f2b705;
+  --line:#e9d8bb;
+  --radius:16px;
+  --sand:#f4e7cf;
+  --sand-line:#e3cfa9;
+  --ease:cubic-bezier(0.23,1,0.32,1);
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  caret-color:var(--navy);accent-color:var(--navy);
+}
+::selection{background:var(--coin);color:var(--ink)}
+a{color:inherit}
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.measure{max-width:40em}
+.icon{width:20px;height:20px;flex:none}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
+:focus-visible{outline:3px solid var(--coin);outline-offset:3px}
+
+/* top bar */
+.topbar{border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:10px;padding-bottom:10px}
+.school{font-size:14px;color:var(--ink-soft);margin:0}
+.school strong{color:var(--ink);font-weight:700}
+.logo{display:block;line-height:0;flex:none}
+.logo img{display:block;height:auto}
+.logo.top img{width:64px}
+.logo.foot img{width:52px}
+
+/* hero */
+.hero{padding:44px 0 8px}
+h1{font-size:clamp(27px,6.2vw,44px);line-height:1.2;font-weight:800;margin:0 0 10px;letter-spacing:-.015em}
+.grade{margin:0 0 30px;color:var(--ink-soft);font-weight:500}
+.label{font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--ink-soft);margin:0 0 6px}
+.lead{font-size:clamp(18px,3.5vw,22px);line-height:1.7;margin:0}
+
+/* activity sections */
+.act{padding:64px 0 0}
+.act h2{font-size:clamp(23px,4.8vw,31px);line-height:1.25;font-weight:800;margin:0 0 14px;letter-spacing:-.01em}
+.act h2 .tool{direction:ltr;display:inline-block}
+.act h3{font-size:19px;font-weight:800;margin:36px 0 10px}
+.act p{margin:0 0 14px}
+
+/* skills: thin lines, no boxes */
+.lines{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.lines li{padding:14px 0;border-bottom:1px solid var(--line);display:grid;gap:2px}
+.lines b{font-weight:700}
+.lines span{color:var(--ink-soft)}
+@media (min-width:640px){.lines li{grid-template-columns:13em 1fr;gap:18px}}
+
+/* games: the blue screen, stage select */
+.screen{
+  margin-top:44px;padding:52px 0 60px;color:#fff;position:relative;
+  background-color:var(--navy);
+}
+.screen::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.screen .wrap{position:relative}
+.screen h2{font-size:clamp(26px,5.4vw,36px);font-weight:800;margin:0 0 6px;letter-spacing:-.015em}
+.screen .note{color:var(--on-navy);margin:0 0 26px}
+.stages{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.stage{
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;
+  background:var(--navy-2);border:2px solid var(--navy-line);border-radius:var(--radius);
+  padding:14px 14px 14px 14px;
+}
+.stage .n{font-family:"Press Start 2P",monospace;font-size:16px;color:var(--coin);direction:ltr;font-variant-numeric:tabular-nums;width:2.6ch;text-align:center}
+.stage h3{margin:0;font-size:17px;font-weight:700;line-height:1.3}
+.stage p{margin:2px 0 0;font-size:15px;line-height:1.45;color:var(--on-navy)}
+.tag{display:inline-block;margin-inline-start:6px;font-size:12px;font-weight:700;line-height:1;padding:4px 6px;border:1px solid var(--on-navy);border-radius:4px;color:var(--on-navy);vertical-align:2px;white-space:nowrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;
+  min-height:44px;padding:8px 16px;
+  background:var(--coin);color:var(--ink);font-weight:800;font-size:16px;font-family:inherit;
+  text-decoration:none;border:2px solid var(--ink);border-radius:var(--radius);
+  box-shadow:0 4px 0 var(--ink);cursor:pointer;
+  transition:transform 140ms var(--ease),box-shadow 140ms var(--ease);
+}
+.btn:active{transform:translateY(3px) scale(.97);box-shadow:0 1px 0 var(--ink)}
+.btn .icon{width:16px;height:16px}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}
+  .stage{transition:transform 160ms var(--ease)}
+  .stage:hover{transform:translateX(-4px)}
+}
+@media (max-width:520px){
+  .stage{grid-template-columns:auto 1fr;row-gap:10px}
+  .stage .btn{grid-column:2;justify-self:start}
+}
+
+/* home note */
+.home{margin-top:22px;padding:16px 18px;border-inline-start:4px solid var(--navy);background:var(--paper);border-radius:0 var(--radius) var(--radius) 0}
+.home b{display:block;margin-bottom:2px}
+.home p{margin:0}
+
+/* cyber: CMD-style term list */
+.cmd{margin:0;padding:0;border-top:1px solid var(--line);font-size:16px}
+.cmd div{display:grid;grid-template-columns:7.5em 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.cmd dt{direction:ltr;text-align:left;font-family:var(--mono);font-weight:700;color:var(--navy);white-space:nowrap}
+.cmd dt::before{content:"> ";color:var(--ink-soft);font-weight:400}
+.cmd dd{margin:0;color:var(--ink-soft)}
+
+/* fake news: the message check */
+.check{margin-top:26px}
+.chat{
+  background:#e9e2d4;border-radius:var(--radius);padding:20px 16px 64px;
+  border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);max-width:520px;position:relative;overflow:hidden;
+}
+.demo{display:block;margin:-8px 0 10px;font-size:12px;font-weight:700;color:var(--ink-soft)}
+.bubble{background:var(--paper);border-radius:4px var(--radius) var(--radius) var(--radius);padding:10px 14px 8px;max-width:92%;font-size:17px;line-height:1.7}
+.fwd{display:block;font-size:13px;font-style:italic;color:var(--ink-soft);margin-bottom:2px}
+.time{display:block;text-align:left;font-size:12px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.mk{border-radius:3px;padding:0 1px;background:linear-gradient(var(--coin),var(--coin)) no-repeat 100% 100%/0% 100%;transition:background-size 280ms var(--ease)}
+.mk sup{font-family:"Press Start 2P",monospace;font-size:8px;color:var(--ink);opacity:0;transition:opacity 200ms var(--ease);margin-inline-start:2px}
+.mk.on{background-size:100% 100%}
+.mk.on sup{opacity:1}
+.stamp{
+  position:absolute;bottom:18px;left:18px;
+  font-weight:800;font-size:22px;line-height:1;letter-spacing:.02em;color:#a3160e;
+  border:3px solid #a3160e;border-radius:6px;padding:6px 14px;
+  transform:rotate(-8deg) scale(.95);opacity:0;transition:opacity 220ms var(--ease),transform 220ms var(--ease);
+}
+.done .stamp{opacity:1;transform:rotate(-8deg) scale(1)}
+.check .btn{margin-top:18px}
+.signs{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--line);max-width:520px}
+.signs li{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);opacity:.35;transition:opacity 220ms var(--ease)}
+.signs li.on{opacity:1}
+.signs .n{font-family:"Press Start 2P",monospace;font-size:11px;color:var(--navy);direction:ltr;font-variant-numeric:tabular-nums;flex:none;width:2ch}
+.signs b{font-weight:700}
+
+/* closing line */
+.landing{margin:56px 0 0;padding:26px 0 0;border-top:3px solid var(--ink);font-size:clamp(20px,4.2vw,26px);font-weight:800;line-height:1.35;letter-spacing:-.01em}
+
+footer{margin-top:56px;border-top:1px solid var(--line);padding:18px 0 26px}
+.foot-row{display:flex;align-items:center;gap:14px}
+.foot-text{font-size:14px;line-height:1.5;color:var(--ink-soft)}
+.foot-text p{margin:0}
+.foot-text a{font-weight:700;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--coin);direction:ltr;display:inline-block;margin-top:2px}
+
+
+/* warm pass */
+.tool{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.hero{background:var(--sand);border-bottom:1px solid var(--sand-line);padding-bottom:44px}
+.act h2.big{font-size:clamp(32px,8vw,50px);line-height:1.1;margin-bottom:16px}
+.act h2.big small{display:block;font-size:clamp(18px,3.6vw,22px);font-weight:700;color:var(--ink-soft);letter-spacing:0;margin-top:6px}
+.lines{border-top:0;display:grid;gap:10px}
+.lines li{background:var(--paper);border:2px solid var(--ink);border-radius:var(--radius);box-shadow:4px 4px 0 var(--coin);padding:14px 16px}
+.stage{background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--coin)}
+.stage p{color:var(--ink-soft)}
+.stage .n{color:var(--navy)}
+.tag{border-color:var(--ink-soft);color:var(--ink-soft)}
+#cyber{background:var(--sand);border-top:1px solid var(--sand-line);border-bottom:1px solid var(--sand-line);padding-bottom:56px;margin-top:64px}
+.cmd{background:var(--paper);border:2px solid var(--ink);border-radius:var(--radius);box-shadow:4px 4px 0 var(--navy);padding:6px 16px}
+.cmd div:last-child{border-bottom:0}
+.home{border:2px dashed var(--sand-line);border-radius:var(--radius);background:var(--paper)}
+.chat{background:#efe3cc}
+
+/* motion */
+.js .rv{opacity:0;transform:scale(.97) translateY(8px);transition:opacity 280ms var(--ease),transform 280ms var(--ease);transition-delay:var(--d,0ms)}
+.js .rv.in{opacity:1;transform:none}
+@media (min-width:640px){
+  body{font-size:18px}
+  .hero{padding:64px 0 8px}
+  .logo.top img{width:72px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv{transform:none;transition:opacity 200ms linear}
+  .mk,.stamp,.btn,.stage{transition:opacity 200ms linear}
+  .done .stamp{transform:rotate(-8deg)}
+  .stage:hover,.btn:hover,.btn:active{transform:none}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <p class="school"><strong>בית ספר שרת, קריית אונו</strong> · מדריכה: שירה</p>
+    <a class="logo top" href="https://d-world.co.il" aria-label="Tech4Kids"><img src="../assets/logo.png" alt="Tech4Kids" width="240" height="216"></a>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <h1 class="rv">סיכום פעילות: תלמידים במסלול טכנולוגי</h1>
+      <p class="grade rv" style="--d:60ms">שכבת ו'</p>
+      <p class="label rv" style="--d:100ms">מה בנו התלמידים</p>
+      <p class="lead measure rv" style="--d:140ms">בתקופה האחרונה התלמידים בשרת למדו <span class="tool">Vibe Coding</span>: בונים משחקים בעזרת בינה מלאכותית. כל תלמיד או זוג בחר רעיון משלו, ויצאו משחקים שונים מאוד: קליקר מכוניות, דוכן סופגניות, משחק זיכרון, פינג פונג ועוד. בנוסף הם למדו יסודות סייבר, ואיך מזהים חדשות מזויפות.</p>
+    </div>
+  </div>
+
+  <!-- Activity 1 -->
+  <section class="act" id="vibe">
+    <div class="wrap">
+      <h2 class="rv big"><span class="tool">Vibe Coding</span><small>בונים משחקים עם בינה מלאכותית</small></h2>
+      <p class="measure rv">ב-Vibe Coding מתארים במילים מה רוצים לבנות, והבינה המלאכותית כותבת את הקוד. זו דרך חדשה לפתח תוכנה, שנולדה רק בשנים האחרונות. התלמידים כתבו בקשה, שיחקו בתוצאה וביקשו תיקונים, עד שהמשחק עבד כמו שרצו. בחלק מהמשחקים יש שלבים, ניקוד, צלילים וחנות שדרוגים.</p>
+      <h3 class="rv">מה למדנו, ואילו מיומנויות התחזקו</h3>
+      <ul class="lines">
+        <li class="rv"><b>להסביר בדיוק מה רוצים</b><span>הבינה המלאכותית לא קוראת מחשבות. בקשה ברורה נותנת משחק קרוב לרעיון.</span></li>
+        <li class="rv" style="--d:50ms"><b>לבדוק ולתקן</b><span>משחקים, מוצאים מה לא עובד ומבקשים תיקון.</span></li>
+        <li class="rv" style="--d:100ms"><b>לחשוב כמו מעצבי משחקים</b><span>מתי המשחק נהיה קשה יותר, ומה גורם לרצות לשחק שוב.</span></li>
+      </ul>
+    </div>
+
+    <div class="screen" id="games">
+      <div class="wrap">
+        <h2 class="rv">מוזמנים לשחק</h2>
+        <p class="note rv">7 משחקים שהתלמידים בנו. כל משחק נפתח בלשונית חדשה. משחקים שמסומנים "מחשב" צריכים מקלדת או עכבר.</p>
+        <ol class="stages">
+          <li class="stage rv"><span class="n">01</span><div><h3>קליקר המכוניות</h3><p>לוחצים, מרוויחים ופותחים שדרוגים. המטרה: לשבור את השיא.</p></div><a class="btn" href="games/game-1.html" target="_blank" rel="noopener">שחקו<span class="sr"> בקליקר המכוניות</span></a></li>
+          <li class="stage rv" style="--d:40ms"><span class="n">02</span><div><h3>דוכן הסופגניות</h3><p>לקוחות מזמינים סופגנייה עם תוספת. מכינים, מגישים ומקבלים כסף.</p></div><a class="btn" href="games/game-2.html" target="_blank" rel="noopener">שחקו<span class="sr"> בדוכן הסופגניות</span></a></li>
+          <li class="stage rv" style="--d:80ms"><span class="n">03</span><div><h3>מצאו את ספגי</h3><p>משחק זיכרון בשני שלבים. מוצאים זוגות, ובסוף פוגשים את הכלב ספגי.</p></div><a class="btn" href="games/game-3.html" target="_blank" rel="noopener">שחקו<span class="sr"> במצאו את ספגי</span></a></li>
+          <li class="stage rv"><span class="n">04</span><div><h3>פינג פונג <span class="tag">מחשב</span></h3><p>שלושה שלבים מול המחשב.</p></div><a class="btn" href="games/game-4.html" target="_blank" rel="noopener">שחקו<span class="sr"> בפינג פונג</span></a></li>
+          <li class="stage rv" style="--d:40ms"><span class="n">05</span><div><h3>נחילי הזומבים <span class="tag">מחשב</span></h3><p>הזומבים מגיעים בגלים, ואוספים כסף לשדרוג.</p></div><a class="btn" href="games/game-5.html" target="_blank" rel="noopener">שחקו<span class="sr"> בנחילי הזומבים</span></a></li>
+          <li class="stage rv" style="--d:80ms"><span class="n">06</span><div><h3>קלפי פיפ"א</h3><p>פותחים חבילות קלפים ובונים מועדון.</p></div><a class="btn" href="games/game-6.html" target="_blank" rel="noopener">שחקו<span class="sr"> בקלפי פיפ"א</span></a></li>
+          <li class="stage rv"><span class="n">07</span><div><h3>מי הפוקימון?</h3><p>מזהים פוקימון לפי הצללית.</p></div><a class="btn" href="games/game-7.html" target="_blank" rel="noopener">שחקו<span class="sr"> במי הפוקימון</span></a></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="home rv">
+        <b>ממשיכים בבית</b>
+        <p>בקשו מהילד לפתוח את המשחק שלו ולספר מה ביקש מהבינה המלאכותית, ומה היא לא הבינה בפעם הראשונה.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Activity 2 -->
+  <section class="act" id="cyber">
+    <div class="wrap">
+      <h2 class="rv">סייבר: איך מחשבים מדברים, ואיך מגינים עליהם</h2>
+      <p class="measure rv">התלמידים הכירו את יסודות הסייבר: איך מידע עובר בין מחשבים ברשת, ואיך מגינים עליו. הם הריצו פקודות תקשורת בחלון הפקודות (CMD) ועשו סימולציה מבוקרת של הצפת שרת בבקשות (DDoS), כדי להבין איך מתגוננים מפניה. הם גם למדו על סוגים של תוכנות זדוניות ותרגלו איתור וירוסים בקבצים.</p>
+      <p class="measure rv">הכול נעשה בסביבה סגורה ובטוחה, עם דגש על אחריות ושימוש נכון בכלים.</p>
+      <h3 class="rv">המושגים שלמדנו</h3>
+      <dl class="cmd">
+        <div class="rv"><dt>TCP/IP</dt><dd>הכללים שלפיהם מחשבים מעבירים מידע ברשת</dd></div>
+        <div class="rv" style="--d:40ms"><dt>Packet</dt><dd>חבילה קטנה של מידע. כל הודעה ברשת מתפרקת לחבילות כאלה</dd></div>
+        <div class="rv" style="--d:80ms"><dt>Firewall</dt><dd>חומת אש: מסננת מה נכנס למחשב ומה לא</dd></div>
+        <div class="rv" style="--d:120ms"><dt>DDoS</dt><dd>הצפת שרת בבקשות, עד שהוא לא עונה לאף אחד</dd></div>
+        <div class="rv" style="--d:160ms"><dt>Malware</dt><dd>נוזקה: תוכנה שנבנתה כדי להזיק</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Activity 3 -->
+  <section class="act" id="fake">
+    <div class="wrap">
+      <h2 class="rv">פייק ניוז: לבדוק לפני שמעבירים</h2>
+      <p class="measure rv">התלמידים למדו מה זה פייק ניוז, למה אנשים מפיצים אותו ולמה הוא מתפשט מהר. הם למדו סימנים שעוזרים לזהות הודעה מזויפת, ושיחקו במשחק בילוש: קוראים הודעה ומחליטים אם היא אמיתית.</p>
+
+      <h3 class="rv">נסו בעצמכם: מה חשוד בהודעה הזו?</h3>
+      <div class="check rv" id="check">
+        <div class="chat">
+          <span class="demo">דוגמה לתרגול</span>
+          <div class="bubble">
+            <span class="fwd"><span class="mk" data-i="3">הועבר הלאה<sup>3</sup></span></span>
+            <span class="mk" data-i="1">דחוף!!!<sup>1</sup></span>
+            <span class="mk" data-i="2">משרד החינוך הודיע<sup>2</sup></span>
+            שמחר אין לימודים בכל הארץ.
+            <span class="mk" data-i="4">תעבירו לכל ההורים!!!<sup>4</sup></span>
+            <span class="time">07:12</span>
+          </div>
+          <span class="stamp" aria-hidden="true">פייק</span>
+        </div>
+        <button class="btn" type="button" id="checkBtn">בודקים</button>
+        <ol class="signs" aria-live="polite">
+          <li data-i="1"><span class="n">1</span><span><b>סימני קריאה.</b> מקור רציני לא כותב ככה.</span></li>
+          <li data-i="2"><span class="n">2</span><span><b>"משרד החינוך".</b> אין קישור לאתר הרשמי, אז בודקים שם.</span></li>
+          <li data-i="3"><span class="n">3</span><span><b>הועבר הלאה.</b> אין מקור: מי כתב? איפה פורסם?</span></li>
+          <li data-i="4"><span class="n">4</span><span><b>"תעבירו לכל ההורים".</b> הודעה שלוחצת להעביר הלאה.</span></li>
+        </ol>
+      </div>
+
+      <div class="home rv">
+        <b>ממשיכים בבית</b>
+        <p>האתר <a href="https://irrelevant.org.il/" target="_blank" rel="noopener">"לא רלוונטי"</a> בודק עובדות. כשמגיעה הודעה חשודה לקבוצת ההורים, אפשר לבדוק שם ביחד עם הילד.</p>
+      </div>
+
+      <p class="landing rv">מה שהילדים לקחו הביתה: עוצרים, בודקים, ורק אז משתפים.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <a class="logo foot" href="https://d-world.co.il" aria-label="Tech4Kids"><img src="../assets/logo.png" alt="Tech4Kids" width="240" height="216"></a>
+    <div class="foot-text">
+      <p>Tech4Kids - מסלולי טכנולוגיה לילדים</p>
+      <a href="https://d-world.co.il">d-world.co.il</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')})}
+  else{var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.1,rootMargin:'0px 0px -20px 0px'});els.forEach(function(e){io.observe(e)})}
+
+  var btn=document.getElementById('checkBtn'),box=document.getElementById('check');
+  btn.addEventListener('click',function(){
+    btn.disabled=true;btn.textContent='בודקים...';
+    var step=reduce?0:450;
+    [1,2,3,4].forEach(function(i,k){
+      setTimeout(function(){
+        box.querySelectorAll('[data-i="'+i+'"]').forEach(function(e){e.classList.add('on')});
+        if(i===4){setTimeout(function(){box.classList.add('done');btn.textContent='נבדק: זו הודעה מזויפת'},step)}
+      },k*step);
+    });
+  });
+})();
+</script>
+</body>
+</html>

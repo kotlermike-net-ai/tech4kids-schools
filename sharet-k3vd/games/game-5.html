@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>התקדמות זומבים — נחילים מאוזנים</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      background: #07090d;
+      color: #f0f6fc;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    #game-wrapper {
+      position: relative;
+      width: 1140px;
+      max-width: 98vw;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      background: #0d1117;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: crosshair;
+    }
+
+    .hud-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .hud-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .stat-pill {
+      background: rgba(11, 15, 22, 0.86);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .dollar { color: #3fb950; }
+    .shekel { color: #58a6ff; }
+    .kills  { color: #ff7b72; }
+    .tier   { color: #d2a8ff; }
+
+    .hp-box {
+      background: rgba(11, 15, 22, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 6px 12px;
+      min-width: 215px;
+    }
+
+    .hp-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .hp-bar-bg {
+      width: 100%;
+      height: 11px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .hp-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #da3633, #2ea043);
+      transition: width 0.12s linear;
+    }
+
+    .shop-bar {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      align-items: center;
+      z-index: 6;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.08s ease, filter 0.15s ease, opacity 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-weapon-shekel {
+      background: linear-gradient(135deg, #1f6feb, #1158c7);
+      color: #fff;
+      border: 1px solid rgba(121, 192, 255, 0.45);
+    }
+
+    .btn-weapon-dollar {
+      background: linear-gradient(135deg, #2b6cb0, #234e52);
+      color: #fff;
+      border: 1px solid rgba(126, 231, 135, 0.45);
+    }
+
+    .btn-armor {
+      background: linear-gradient(135deg, #238636, #196c2e);
+      color: #fff;
+      border: 1px solid rgba(126, 231, 135, 0.45);
+    }
+
+    .btn-pause {
+      background: linear-gradient(135deg, #d29922, #9e6a03);
+      color: #fff;
+      border: 1px solid rgba(255, 211, 61, 0.5);
+    }
+
+    .btn-pause.paused {
+      background: linear-gradient(135deg, #2ea043, #238636);
+    }
+
+    .btn-convert {
+      background: linear-gradient(135deg, #6e40c9, #4c2889);
+      color: #fff;
+      border: 1px solid rgba(210, 168, 255, 0.45);
+    }
+
+    .btn-mute {
+      background: rgba(26, 33, 44, 0.94);
+      color: #e6edf3;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 10px 12px;
+    }
+
+    #tier-banner {
+      position: absolute;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: linear-gradient(90deg, rgba(137, 87, 229, 0.94), rgba(218, 54, 51, 0.94));
+      color: #fff;
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s ease;
+      z-index: 8;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      white-space: nowrap;
+    }
+
+    #tier-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    #pause-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(11, 15, 22, 0.9);
+      border: 2px solid #ffd33d;
+      color: #ffd33d;
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-size: 22px;
+      font-weight: 900;
+      z-index: 7;
+      display: none;
+      pointer-events: none;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.75);
+    }
+
+    #pause-badge.visible {
+      display: block;
+    }
+
+    #pause-badge small {
+      display: block;
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #e6edf3;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(6, 9, 14, 0.88);
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      z-index: 10;
+    }
+
+    .overlay.hidden {
+      display: none;
+    }
+
+    .overlay h1 {
+      margin: 0 0 10px;
+      font-size: 36px;
+      color: #ff7b72;
+    }
+
+    .overlay p {
+      max-width: 650px;
+      margin: 0 0 18px;
+      line-height: 1.65;
+      color: #c9d1d9;
+      font-size: 15px;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(230px, 1fr));
+      gap: 10px;
+      max-width: 670px;
+      width: 100%;
+      margin-bottom: 22px;
+      text-align: right;
+    }
+
+    .rule-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+
+    .btn-start {
+      background: linear-gradient(135deg, #da3633, #b62324);
+      color: #fff;
+      font-size: 18px;
+      padding: 13px 32px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div id="game-wrapper">
+    <canvas id="gameCanvas" width="1140" height="630"></canvas>
+
+    <div class="hud-top">
+      <div class="hud-group">
+        <div class="stat-pill kills">☠️ הריגות: <span id="killsVal">0</span></div>
+        <div class="stat-pill tier">🔥 דרגת זומבים: <span id="tierVal">1</span> (<span id="nextTierVal">100</span> להבא)</div>
+        <div class="stat-pill dollar">💵 דולרים: <span id="dollarsVal">0</span>$</div>
+        <div class="stat-pill shekel">₪ שקלים: <span id="shekelsVal">0</span> ₪</div>
+      </div>
+
+      <div class="hud-group">
+        <div class="stat-pill">🔫 נשק רמה <span id="weaponLvVal">1</span></div>
+        <div class="stat-pill">🛡️ שריון רמה <span id="armorLvVal">0</span></div>
+        <div class="hp-box">
+          <div class="hp-label">
+            <span>❤️ חיים</span>
+            <span id="hpText">100 / 100</span>
+          </div>
+          <div class="hp-bar-bg">
+            <div class="hp-bar-fill" id="hpBar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tier-banner">⚠️ כל 100 זומבים! האויבים השתפרו לרמה 2!</div>
+
+    <div id="pause-badge">
+      ⏸️ המשחק מושהה — זמן לשדרוגים
+      <small>שדרג נשק או שריון ולחץ "המשך קרב" או מקש P</small>
+    </div>
+
+    <div class="shop-bar">
+      <button class="btn btn-pause" id="pauseBtn" title="עצור / המשך משחק (מקש P)">
+        ⏸️ עצור לשדרוג
+      </button>
+      <button class="btn btn-weapon-shekel" id="buyWeaponShekelBtn">
+        🔫 שדרג נשק (500 ₪)
+      </button>
+      <button class="btn btn-weapon-dollar" id="buyWeaponDollarBtn">
+        🔫 שדרג נשק (140 $)
+      </button>
+      <button class="btn btn-armor" id="buyArmorBtn">
+        🛡️ שדרג שריון (500 $)
+      </button>
+      <button class="btn btn-convert" id="convertBtn" title="המר 100$ ל-360₪ או 360₪ ל-100$">
+        🔄 המר 100$ ⇄ 360₪
+      </button>
+      <button class="btn btn-mute" id="muteBtn" title="השתק / הפעל סאונד">🔊</button>
+    </div>
+
+    <div class="overlay" id="overlay">
+      <h1 id="overlayTitle">התקדמות זומבים — נחילים מאוזנים</h1>
+      <p id="overlayDesc">
+        קבוצות מאוזנות של זומבים מתקדמות ומתקרבות אליך לאורך הכביש בעודך נע קדימה. כוון וירה בעכבר (או רווח לירי אוטומטי), עצור להפסקת שדרוגים בכל רגע ושפר את הנשק והשריון!
+      </p>
+      <div class="rules-grid">
+        <div class="rule-card">💵 <b>10$ על כל זומבי</b> שאתה מחסל.</div>
+        <div class="rule-card">📈 <b>כל 100 הריגות</b> הזומבים משתפרים (מהירות, חיים ונזק).</div>
+        <div class="rule-card">🔫 <b>שדרוג נשק — 500 ₪ או 140 $</b> (עוצמה, רתע יציב וקצב ירי).</div>
+        <div class="rule-card">⏸️ <b>כפתור עצור לשדרוג (P)</b> עוצר את המשחק בזמן שתקנה שדרוגים.</div>
+      </div>
+      <button class="btn btn-start" id="startBtn">התחל קרב</button>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const killsVal = document.getElementById("killsVal");
+    const tierVal = document.getElementById("tierVal");
+    const nextTierVal = document.getElementById("nextTierVal");
+    const dollarsVal = document.getElementById("dollarsVal");
+    const shekelsVal = document.getElementById("shekelsVal");
+    const weaponLvVal = document.getElementById("weaponLvVal");
+    const armorLvVal = document.getElementById("armorLvVal");
+    const hpText = document.getElementById("hpText");
+    const hpBar = document.getElementById("hpBar");
+    const pauseBtn = document.getElementById("pauseBtn");
+    const pauseBadge = document.getElementById("pause-badge");
+    const buyWeaponShekelBtn = document.getElementById("buyWeaponShekelBtn");
+    const buyWeaponDollarBtn = document.getElementById("buyWeaponDollarBtn");
+    const buyArmorBtn = document.getElementById("buyArmorBtn");
+    const convertBtn = document.getElementById("convertBtn");
+    const muteBtn = document.getElementById("muteBtn");
+    const tierBanner = document.getElementById("tier-banner");
+    const overlay = document.getElementById("overlay");
+    const overlayTitle = document.getElementById("overlayTitle");
+    const overlayDesc = document.getElementById("overlayDesc");
+    const startBtn = document.getElementById("startBtn");
+
+    const asphaltPatternCanvas = document.createElement("canvas");
+    asphaltPatternCanvas.width = 160;
+    asphaltPatternCanvas.height = 160;
+    const pCtx = asphaltPatternCanvas.getContext("2d");
+    pCtx.fillStyle = "#171c24";
+    pCtx.fillRect(0, 0, 160, 160);
+    for (let i = 0; i < 2400; i++) {
+      const gx = Math.random() * 160;
+      const gy = Math.random() * 160;
+      const shade = Math.random() > 0.5 ? "rgba(255,255,255,0.035)" : "rgba(0,0,0,0.16)";
+      pCtx.fillStyle = shade;
+      pCtx.fillRect(gx, gy, 2, 2);
+    }
+    const asphaltPattern = ctx.createPattern(asphaltPatternCanvas, "repeat");
+
+    let audioCtx = null;
+    let muted = false;
+
+    function playSound(type) {
+      if (muted) return;
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+
+      const now = audioCtx.currentTime;
+
+      if (type === "shoot") {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(190, now);
+        osc.frequency.exponentialRampToValueAtTime(48, now + 0.085);
+        gain.gain.setValueAtTime(0.15, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.085);
+      } else if (type === "hit") {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(125, now);
+        osc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
+        gain.gain.setValueAtTime(0.15, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.14);
+      } else if (type === "kill") {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(150, now);
+        osc.frequency.exponentialRampToValueAtTime(52, now + 0.14);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.14);
+      } else if (type === "upgrade") {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(420, now);
+        osc.frequency.setValueAtTime(630, now + 0.08);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.22);
+      } else if (type === "tierup") {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(180, now);
+        osc.frequency.linearRampToValueAtTime(360, now + 0.25);
+        osc.frequency.linearRampToValueAtTime(520, now + 0.45);
+        gain.gain.setValueAtTime(0.15, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.48);
+      }
+    }
+
+    muteBtn.addEventListener("click", () => {
+      muted = !muted;
+      muteBtn.textContent = muted ? "🔇" : "🔊";
+    });
+
+    const KILL_REWARD_DOLLARS = 10;
+    const WEAPON_UPGRADE_COST_SHEKELS = 500;
+    const WEAPON_UPGRADE_COST_DOLLARS = 140;
+    const ARMOR_UPGRADE_COST_DOLLARS = 500;
+    const ZOMBIE_TIER_STEP = 100;
+
+    let gameRunning = false;
+    let isPaused = false;
+    let lastTime = 0;
+    let scrollOffset = 0;
+    let poleOffset = 0;
+    let distanceTraveled = 0;
+    let spawnTimer = 0;
+    let shootCooldown = 0;
+    let damageFlash = 0;
+    let screenShake = 0;
+    let muzzleFlashTimer = 0;
+    let convertToggle = true;
+
+    const player = {
+      x: 215,
+      y: canvas.height / 2,
+      vx: 0,
+      vy: 0,
+      radius: 20,
+      forwardSpeed: 140,
+      hp: 100,
+      maxHp: 100,
+      armorLevel: 0,
+      weaponLevel: 1,
+      dollars: 0,
+      shekels: 0,
+      kills: 0,
+      zombieTier: 1,
+      angle: 0,
+      recoil: 0,
+      walkCycle: 0
+    };
+
+    let bullets = [];
+    let zombies = [];
+    let particles = [];
+    let casings = [];
+    let floatingTexts = [];
+    let mouse = { x: 680, y: canvas.height / 2, down: false };
+    let keys = {};
+
+    const ZOMBIE_VARIANTS = [
+      { skin: "#52664a", shirt: "#2c343d", pants: "#1d2229", scarAngle: 0.4 },
+      { skin: "#636b52", shirt: "#3d2f2b", pants: "#24201e", scarAngle: -0.5 },
+      { skin: "#4d5e58", shirt: "#283642", pants: "#192026", scarAngle: 0.9 }
+    ];
+
+    function addShake(amount) {
+      screenShake = Math.min(12, Math.max(screenShake, amount));
+    }
+
+    function setPaused(paused) {
+      if (!gameRunning) return;
+      isPaused = paused;
+      if (isPaused) {
+        mouse.down = false;
+        pauseBtn.textContent = "▶️ המשך קרב";
+        pauseBtn.classList.add("paused");
+        pauseBadge.classList.add("visible");
+      } else {
+        pauseBtn.textContent = "⏸️ עצור לשדרוג";
+        pauseBtn.classList.remove("paused");
+        pauseBadge.classList.remove("visible");
+        lastTime = performance.now();
+      }
+      updateHUD();
+    }
+
+    pauseBtn.addEventListener("click", () => {
+      setPaused(!isPaused);
+    });
+
+    function resetGame() {
+      isPaused = false;
+      pauseBtn.textContent = "⏸️ עצור לשדרוג";
+      pauseBtn.classList.remove("paused");
+      pauseBadge.classList.remove("visible");
+
+      player.x = 215;
+      player.y = canvas.height / 2;
+      player.vx = 0;
+      player.vy = 0;
+      player.hp = 100;
+      player.maxHp = 100;
+      player.armorLevel = 0;
+      player.weaponLevel = 1;
+      player.dollars = 0;
+      player.shekels = 0;
+      player.kills = 0;
+      player.zombieTier = 1;
+      player.recoil = 0;
+      player.walkCycle = 0;
+
+      bullets = [];
+      zombies = [];
+      particles = [];
+      casings = [];
+      floatingTexts = [];
+      spawnTimer = 0.45;
+      shootCooldown = 0;
+      damageFlash = 0;
+      screenShake = 0;
+      muzzleFlashTimer = 0;
+      scrollOffset = 0;
+      poleOffset = 0;
+      distanceTraveled = 0;
+
+      // כמות מאוזנת בתחילת הקרב
+      for (let i = 0; i < 5; i++) {
+        spawnZombie(canvas.width + 80 + i * 105);
+      }
+
+      updateHUD();
+    }
+
+    function showBanner(text) {
+      tierBanner.textContent = text;
+      tierBanner.classList.add("show");
+      playSound("tierup");
+      clearTimeout(showBanner._timer);
+      showBanner._timer = setTimeout(() => {
+        tierBanner.classList.remove("show");
+      }, 2800);
+    }
+
+    function addFloatingText(text, x, y, color = "#ffd33d") {
+      floatingTexts.push({
+        text,
+        x,
+        y,
+        color,
+        life: 0.9,
+        maxLife: 0.9
+      });
+    }
+
+    function spawnParticles(x, y, color, count = 8, speed = 150) {
+      for (let i = 0; i < count; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const sp = (0.3 + Math.random() * 0.75) * speed;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(a) * sp,
+          vy: Math.sin(a) * sp,
+          radius: 1.8 + Math.random() * 3,
+          color,
+          life: 0.28 + Math.random() * 0.22,
+          maxLife: 0.5
+        });
+      }
+    }
+
+    function spawnCasing(x, y, aimAngle) {
+      const ejectAngle = aimAngle + Math.PI * 0.62 + (Math.random() - 0.5) * 0.35;
+      const ejectSpeed = 65 + Math.random() * 45;
+      casings.push({
+        x,
+        y,
+        vx: Math.cos(ejectAngle) * ejectSpeed - player.forwardSpeed * 0.25,
+        vy: Math.sin(ejectAngle) * ejectSpeed,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 24,
+        life: 1.4
+      });
+    }
+
+    function getZombieTier() {
+      return Math.floor(player.kills / ZOMBIE_TIER_STEP) + 1;
+    }
+
+    function checkZombieTierUpgrade() {
+      const newTier = getZombieTier();
+      if (newTier > player.zombieTier) {
+        player.zombieTier = newTier;
+        showBanner(`⚠️ עברת ${player.kills} הריגות! הזומבים שודרגו לדרגה ${newTier}!`);
+      }
+    }
+
+    function spawnZombie(customX = null) {
+      const tier = player.zombieTier;
+      const minY = 92;
+      const maxY = canvas.height - 92;
+      const y = minY + Math.random() * (maxY - minY);
+      const x = customX !== null ? customX : canvas.width + 45 + Math.random() * 110;
+
+      const roll = Math.random();
+      const isBrute = tier >= 2 && roll < Math.min(0.2, 0.06 + tier * 0.025);
+      const isRunner = !isBrute && roll < Math.min(0.38, 0.18 + tier * 0.035);
+
+      const variant = ZOMBIE_VARIANTS[Math.floor(Math.random() * ZOMBIE_VARIANTS.length)];
+      const baseHp = (26 + tier * 17) * (isBrute ? 1.9 : isRunner ? 0.72 : 1);
+      const baseSpeed = (68 + Math.random() * 34 + (tier - 1) * 14) * (isRunner ? 1.38 : isBrute ? 0.78 : 1);
+      const contactDamage = Math.round((10 + (tier - 1) * 6) * (isBrute ? 1.45 : isRunner ? 0.85 : 1));
+
+      zombies.push({
+        x,
+        y,
+        vx: 0,
+        vy: 0,
+        radius: isBrute ? 25 : isRunner ? 16 : 19.5,
+        hp: baseHp,
+        maxHp: baseHp,
+        speed: baseSpeed,
+        damage: contactDamage,
+        tier,
+        isRunner,
+        isBrute,
+        variant,
+        attackCooldown: 0,
+        walkPhase: Math.random() * Math.PI * 2,
+        limpFactor: 0.75 + Math.random() * 0.45
+      });
+    }
+
+    function spawnHordeWave() {
+      const count = 1 + (Math.random() < 0.55 ? 1 : 0) + (player.zombieTier >= 2 && Math.random() < 0.35 ? 1 : 0);
+      for (let i = 0; i < count; i++) {
+        spawnZombie(canvas.width + 40 + i * 52 + Math.random() * 40);
+      }
+    }
+
+    function getWeaponStats() {
+      const lv = player.weaponLevel;
+      return {
+        damage: 18 + (lv - 1) * 11,
+        fireInterval: Math.max(0.085, 0.23 - (lv - 1) * 0.021),
+        bulletSpeed: 980 + (lv - 1) * 60,
+        pellets: lv >= 4 ? (lv >= 7 ? 3 : 2) : 1
+      };
+    }
+
+    function getArmorDamageReduction() {
+      return Math.min(0.65, player.armorLevel * 0.08);
+    }
+
+    function fireWeapon() {
+      const stats = getWeaponStats();
+      const baseAngle = Math.atan2(mouse.y - player.y, mouse.x - player.x);
+      const spread = 0.065;
+
+      for (let i = 0; i < stats.pellets; i++) {
+        let offset = 0;
+        if (stats.pellets === 2) offset = (i === 0 ? -0.5 : 0.5) * spread;
+        if (stats.pellets === 3) offset = (i - 1) * spread;
+
+        const jitter = (Math.random() - 0.5) * 0.025;
+        const angle = baseAngle + offset + jitter;
+        const barrelLen = 24 + Math.min(13, player.weaponLevel * 1.8);
+        const muzzleX = player.x + Math.cos(angle) * barrelLen;
+        const muzzleY = player.y + Math.sin(angle) * barrelLen;
+
+        bullets.push({
+          x: muzzleX,
+          y: muzzleY,
+          prevX: muzzleX,
+          prevY: muzzleY,
+          vx: Math.cos(angle) * stats.bulletSpeed,
+          vy: Math.sin(angle) * stats.bulletSpeed,
+          damage: stats.damage,
+          life: 1.1
+        });
+      }
+
+      spawnCasing(
+        player.x + Math.cos(baseAngle) * 10,
+        player.y + Math.sin(baseAngle) * 10,
+        baseAngle
+      );
+
+      player.recoil = Math.min(9, 4 + player.weaponLevel * 0.55);
+      muzzleFlashTimer = 0.045;
+      addShake(1.6 + Math.min(2.4, player.weaponLevel * 0.2));
+      playSound("shoot");
+    }
+
+    function applyWeaponUpgrade() {
+      player.weaponLevel += 1;
+      playSound("upgrade");
+      addFloatingText(`🔫 נשק רמה ${player.weaponLevel}!`, player.x, player.y - 35, "#79c0ff");
+      updateHUD();
+    }
+
+    buyWeaponShekelBtn.addEventListener("click", () => {
+      if (player.shekels >= WEAPON_UPGRADE_COST_SHEKELS) {
+        player.shekels -= WEAPON_UPGRADE_COST_SHEKELS;
+        applyWeaponUpgrade();
+      }
+    });
+
+    buyWeaponDollarBtn.addEventListener("click", () => {
+      if (player.dollars >= WEAPON_UPGRADE_COST_DOLLARS) {
+        player.dollars -= WEAPON_UPGRADE_COST_DOLLARS;
+        applyWeaponUpgrade();
+      }
+    });
+
+    buyArmorBtn.addEventListener("click", () => {
+      if (player.dollars >= ARMOR_UPGRADE_COST_DOLLARS) {
+        player.dollars -= ARMOR_UPGRADE_COST_DOLLARS;
+        player.armorLevel += 1;
+        player.maxHp += 25;
+        player.hp = Math.min(player.maxHp, player.hp + 45);
+        playSound("upgrade");
+        addFloatingText(`🛡️ שריון רמה ${player.armorLevel}!`, player.x, player.y - 35, "#7ee787");
+        updateHUD();
+      }
+    });
+
+    convertBtn.addEventListener("click", () => {
+      if (convertToggle) {
+        if (player.dollars >= 100) {
+          player.dollars -= 100;
+          player.shekels += 360;
+          playSound("upgrade");
+          addFloatingText("100$ ➔ 360₪", player.x, player.y - 30, "#d2a8ff");
+        }
+      } else {
+        if (player.shekels >= 360) {
+          player.shekels -= 360;
+          player.dollars += 100;
+          playSound("upgrade");
+          addFloatingText("360₪ ➔ 100$", player.x, player.y - 30, "#d2a8ff");
+        }
+      }
+      convertToggle = !convertToggle;
+      updateHUD();
+    });
+
+    function updateHUD() {
+      killsVal.textContent = player.kills;
+      tierVal.textContent = player.zombieTier;
+      const remainder = player.kills % ZOMBIE_TIER_STEP;
+      nextTierVal.textContent = ZOMBIE_TIER_STEP - remainder;
+
+      dollarsVal.textContent = player.dollars;
+      shekelsVal.textContent = player.shekels;
+      weaponLvVal.textContent = player.weaponLevel;
+      armorLvVal.textContent = player.armorLevel;
+
+      const hpPct = Math.max(0, (player.hp / player.maxHp) * 100);
+      hpText.textContent = `${Math.ceil(player.hp)} / ${player.maxHp}`;
+      hpBar.style.width = `${hpPct}%`;
+
+      pauseBtn.disabled = !gameRunning;
+      buyWeaponShekelBtn.disabled = !gameRunning || player.shekels < WEAPON_UPGRADE_COST_SHEKELS;
+      buyWeaponDollarBtn.disabled = !gameRunning || player.dollars < WEAPON_UPGRADE_COST_DOLLARS;
+      buyArmorBtn.disabled = !gameRunning || player.dollars < ARMOR_UPGRADE_COST_DOLLARS;
+
+      if (convertToggle) {
+        convertBtn.textContent = "🔄 המר 100$ ➔ 360₪";
+        convertBtn.disabled = !gameRunning || player.dollars < 100;
+      } else {
+        convertBtn.textContent = "🔄 המר 360₪ ➔ 100$";
+        convertBtn.disabled = !gameRunning || player.shekels < 360;
+      }
+    }
+
+    function gameOver() {
+      gameRunning = false;
+      isPaused = false;
+      pauseBadge.classList.remove("visible");
+      updateHUD();
+      overlayTitle.textContent = "💀 הובסת על ידי הזומבים!";
+      overlayDesc.innerHTML = `
+        התקדמת <b>${Math.floor(distanceTraveled)} מ'</b>, חיסלת <b>${player.kills} זומבים</b> והגעת לדרגת אויבים <b>${player.zombieTier}</b>.<br/>
+        הקופה הסופית שלך: <b class="dollar">${player.dollars}$</b> ו-<b class="shekel">${player.shekels} ₪</b>.
+      `;
+      startBtn.textContent = "שחק שוב";
+      overlay.classList.remove("hidden");
+    }
+
+    startBtn.addEventListener("click", () => {
+      overlay.classList.add("hidden");
+      resetGame();
+      gameRunning = true;
+      lastTime = performance.now();
+      requestAnimationFrame(gameLoop);
+    });
+
+    canvas.addEventListener("mousemove", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      mouse.x = (e.clientX - rect.left) * scaleX;
+      mouse.y = (e.clientY - rect.top) * scaleY;
+    });
+
+    canvas.addEventListener("mousedown", (e) => {
+      if (e.button === 0 && !isPaused) mouse.down = true;
+    });
+
+    window.addEventListener("mouseup", (e) => {
+      if (e.button === 0) mouse.down = false;
+    });
+
+    window.addEventListener("keydown", (e) => {
+      keys[e.code] = true;
+      if (e.code === "KeyP" || e.code === "Escape") {
+        if (gameRunning) setPaused(!isPaused);
+      }
+      if (e.code === "Digit1" && !buyWeaponShekelBtn.disabled) buyWeaponShekelBtn.click();
+      if (e.code === "Digit2" && !buyWeaponDollarBtn.disabled) buyWeaponDollarBtn.click();
+      if (e.code === "Digit3" && !buyArmorBtn.disabled) buyArmorBtn.click();
+    });
+
+    window.addEventListener("keyup", (e) => {
+      keys[e.code] = false;
+    });
+
+    function update(dt) {
+      const forwardMove = player.forwardSpeed * dt;
+      scrollOffset = (scrollOffset + forwardMove * 1.55) % 120;
+      poleOffset = (poleOffset + forwardMove * 1.55) % 380;
+      distanceTraveled += forwardMove * 0.05;
+
+      let targetVx = forwardMove * 3.2;
+      let targetVy = 0;
+
+      if (keys["ArrowUp"] || keys["KeyW"]) targetVy -= 245;
+      if (keys["ArrowDown"] || keys["KeyS"]) targetVy += 245;
+      if (keys["ArrowRight"] || keys["KeyD"]) targetVx += 185;
+      if (keys["ArrowLeft"] || keys["KeyA"]) targetVx -= 165;
+
+      const accel = 11;
+      player.vx += (targetVx - player.vx) * Math.min(1, accel * dt);
+      player.vy += (targetVy - player.vy) * Math.min(1, accel * dt);
+
+      player.x = Math.max(95, Math.min(canvas.width * 0.56, player.x + player.vx * dt));
+      player.y = Math.max(95, Math.min(canvas.height - 95, player.y + player.vy * dt));
+
+      const speedMag = Math.hypot(player.vx, player.vy);
+      if (speedMag > 15) {
+        player.walkCycle += dt * (speedMag * 0.065);
+      }
+
+      player.angle = Math.atan2(mouse.y - player.y, mouse.x - player.x);
+      if (player.recoil > 0) player.recoil = Math.max(0, player.recoil - dt * 36);
+      if (muzzleFlashTimer > 0) muzzleFlashTimer = Math.max(0, muzzleFlashTimer - dt);
+      if (damageFlash > 0) damageFlash = Math.max(0, damageFlash - dt * 2.4);
+      if (screenShake > 0) screenShake = Math.max(0, screenShake - dt * 28);
+
+      shootCooldown -= dt;
+      const wantsToShoot = mouse.down || keys["Space"];
+      if (wantsToShoot && shootCooldown <= 0) {
+        fireWeapon();
+        shootCooldown = getWeaponStats().fireInterval;
+      }
+
+      for (let i = bullets.length - 1; i >= 0; i--) {
+        const b = bullets[i];
+        b.prevX = b.x;
+        b.prevY = b.y;
+        b.x += b.vx * dt;
+        b.y += b.vy * dt;
+        b.life -= dt;
+
+        if (b.life <= 0 || b.x < -40 || b.x > canvas.width + 50 || b.y < -40 || b.y > canvas.height + 50) {
+          bullets.splice(i, 1);
+        }
+      }
+
+      // מרווח זימון מאוזן
+      spawnTimer -= dt;
+      const spawnInterval = Math.max(0.35, 0.82 - (player.zombieTier - 1) * 0.05);
+      if (spawnTimer <= 0) {
+        spawnHordeWave();
+        spawnTimer = spawnInterval;
+      }
+
+      for (let i = 0; i < zombies.length; i++) {
+        for (let k = i + 1; k < zombies.length; k++) {
+          const a = zombies[i];
+          const b = zombies[k];
+          const sdx = b.x - a.x;
+          const sdy = b.y - a.y;
+          const minSep = a.radius + b.radius + 3;
+          const distSq = sdx * sdx + sdy * sdy;
+          if (distSq > 0.001 && distSq < minSep * minSep) {
+            const dist = Math.sqrt(distSq);
+            const push = (minSep - dist) * 0.5;
+            const nx = sdx / dist;
+            const ny = sdy / dist;
+            a.x -= nx * push;
+            a.y -= ny * push;
+            b.x += nx * push;
+            b.y += ny * push;
+          }
+        }
+      }
+
+      for (let i = zombies.length - 1; i >= 0; i--) {
+        const z = zombies[i];
+        z.walkPhase += dt * (z.isRunner ? 12.5 : z.isBrute ? 5.5 : 7.8) * z.limpFactor;
+        if (z.attackCooldown > 0) z.attackCooldown -= dt;
+
+        const dx = player.x - z.x;
+        const dy = player.y - z.y;
+        const dist = Math.hypot(dx, dy) || 1;
+
+        const desiredVx = (dx / dist) * z.speed * 0.75 - player.forwardSpeed * 0.35;
+        const desiredVy = (dy / dist) * z.speed * 0.88 + Math.sin(z.walkPhase) * (z.isRunner ? 22 : 12);
+
+        z.vx += (desiredVx - z.vx) * Math.min(1, 7 * dt);
+        z.vy += (desiredVy - z.vy) * Math.min(1, 7 * dt);
+
+        z.x += z.vx * dt;
+        z.y = Math.max(88, Math.min(canvas.height - 88, z.y + z.vy * dt));
+
+        let zombieDead = false;
+        for (let j = bullets.length - 1; j >= 0; j--) {
+          const b = bullets[j];
+          const hitDist = Math.hypot(b.x - z.x, b.y - z.y);
+          if (hitDist < z.radius + 6) {
+            z.hp -= b.damage;
+            z.x += Math.cos(Math.atan2(b.vy, b.vx)) * (z.isBrute ? 2.5 : 6);
+            spawnParticles(b.x, b.y, "#b82929", 5, 130);
+            bullets.splice(j, 1);
+
+            if (z.hp <= 0) {
+              zombieDead = true;
+              player.kills += 1;
+              player.dollars += KILL_REWARD_DOLLARS;
+              playSound("kill");
+              addShake(z.isBrute ? 3.2 : 1.8);
+              spawnParticles(z.x, z.y, z.isBrute ? "#7a2626" : "#3f593c", z.isBrute ? 18 : 13, 175);
+              addFloatingText(`+${KILL_REWARD_DOLLARS}$`, z.x, z.y - 16, "#3fb950");
+              checkZombieTierUpgrade();
+              updateHUD();
+              break;
+            }
+          }
+        }
+
+        if (zombieDead) {
+          zombies.splice(i, 1);
+          continue;
+        }
+
+        const playerDist = Math.hypot(player.x - z.x, player.y - z.y);
+        if (playerDist < player.radius + z.radius && z.attackCooldown <= 0) {
+          const reduction = getArmorDamageReduction();
+          const finalDamage = Math.max(2, Math.round(z.damage * (1 - reduction)));
+          player.hp -= finalDamage;
+          z.attackCooldown = 0.72;
+          damageFlash = 0.72;
+          addShake(6.5);
+          playSound("hit");
+          spawnParticles(player.x, player.y, "#f85149", 10, 160);
+          addFloatingText(`-${finalDamage} HP`, player.x, player.y - 28, "#ff7b72");
+          updateHUD();
+
+          if (player.hp <= 0) {
+            player.hp = 0;
+            updateHUD();
+            gameOver();
+            return;
+          }
+        }
+
+        if (z.x < -90) {
+          zombies.splice(i, 1);
+        }
+      }
+
+      for (let i = casings.length - 1; i >= 0; i--) {
+        const c = casings[i];
+        c.x += c.vx * dt;
+        c.y += c.vy * dt;
+        c.vx *= 0.92;
+        c.vy *= 0.92;
+        c.angle += c.spin * dt;
+        c.spin *= 0.94;
+        c.life -= dt;
+        if (c.life <= 0) casings.splice(i, 1);
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vx *= 0.9;
+        p.vy *= 0.9;
+        p.life -= dt;
+        if (p.life <= 0) particles.splice(i, 1);
+      }
+
+      for (let i = floatingTexts.length - 1; i >= 0; i--) {
+        const ft = floatingTexts[i];
+        ft.y -= 34 * dt;
+        ft.life -= dt;
+        if (ft.life <= 0) floatingTexts.splice(i, 1);
+      }
+    }
+
+    function drawBackground() {
+      ctx.fillStyle = asphaltPattern || "#171c24";
+      ctx.fillRect(0, 68, canvas.width, canvas.height - 130);
+
+      const roadShade = ctx.createLinearGradient(0, 68, 0, canvas.height - 62);
+      roadShade.addColorStop(0, "rgba(0,0,0,0.42)");
+      roadShade.addColorStop(0.5, "rgba(0,0,0,0.08)");
+      roadShade.addColorStop(1, "rgba(0,0,0,0.45)");
+      ctx.fillStyle = roadShade;
+      ctx.fillRect(0, 68, canvas.width, canvas.height - 130);
+
+      ctx.fillStyle = "rgba(227, 179, 65, 0.36)";
+      for (let x = -scrollOffset; x < canvas.width + 120; x += 120) {
+        ctx.fillRect(x, canvas.height / 2 - 2.5, 58, 5);
+      }
+
+      ctx.fillStyle = "#10141b";
+      ctx.fillRect(0, 0, canvas.width, 68);
+      ctx.fillRect(0, canvas.height - 62, canvas.width, 62);
+
+      ctx.strokeStyle = "rgba(255,255,255,0.12)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, 68);
+      ctx.lineTo(canvas.width, 68);
+      ctx.moveTo(0, canvas.height - 62);
+      ctx.lineTo(canvas.width, canvas.height - 62);
+      ctx.stroke();
+
+      for (let px = -poleOffset; px < canvas.width + 380; px += 380) {
+        ctx.fillStyle = "#2b3340";
+        ctx.fillRect(px - 4, 52, 8, 22);
+        ctx.fillRect(px - 4, canvas.height - 74, 8, 22);
+
+        const glow = ctx.createRadialGradient(px, 68, 2, px, 68, 70);
+        glow.addColorStop(0, "rgba(255, 224, 150, 0.14)");
+        glow.addColorStop(1, "rgba(255, 224, 150, 0)");
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(px, 68, 70, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = "rgba(255,255,255,0.55)";
+      ctx.font = "bold 13px Arial";
+      ctx.textAlign = "right";
+      ctx.fillText(`התקדמות: ${Math.floor(distanceTraveled)} מ' | זומבים פעילים: ${zombies.length}`, canvas.width - 18, canvas.height - 24);
+    }
+
+    function drawSpotlight() {
+      const lightLen = 430;
+      const spreadAngle = 0.34;
+      const grad = ctx.createRadialGradient(player.x, player.y, 12, player.x, player.y, lightLen);
+      grad.addColorStop(0, "rgba(255, 240, 195, 0.16)");
+      grad.addColorStop(0.65, "rgba(255, 230, 175, 0.06)");
+      grad.addColorStop(1, "rgba(255, 230, 175, 0)");
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(player.x, player.y);
+      ctx.arc(player.x, player.y, lightLen, player.angle - spreadAngle, player.angle + spreadAngle);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawCasings() {
+      for (const c of casings) {
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, c.life * 0.9);
+        ctx.translate(c.x, c.y);
+        ctx.rotate(c.angle);
+        ctx.fillStyle = "#d29922";
+        ctx.fillRect(-3.5, -1.5, 7, 3);
+        ctx.restore();
+      }
+    }
+
+    function drawPlayer() {
+      ctx.fillStyle = "rgba(0, 0, 0, 0.42)";
+      ctx.beginPath();
+      ctx.ellipse(player.x - 3, player.y + 8, player.radius * 1.05, player.radius * 0.72, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      const bob = Math.sin(player.walkCycle) * 2.2;
+
+      ctx.save();
+      ctx.translate(player.x, player.y + bob);
+
+      if (player.armorLevel > 0) {
+        ctx.beginPath();
+        ctx.arc(0, 0, player.radius + 6, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(88, 166, 255, ${Math.min(0.65, 0.22 + player.armorLevel * 0.07)})`;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+      }
+
+      ctx.rotate(player.angle);
+
+      const gunLen = 23 + Math.min(12, player.weaponLevel * 1.6);
+      const gunThick = 6 + Math.min(4, player.weaponLevel * 0.5);
+      const gx = 5 - player.recoil;
+
+      ctx.fillStyle = "#24292f";
+      ctx.fillRect(gx, -gunThick / 2, gunLen, gunThick);
+      ctx.strokeStyle = "#6e7681";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(gx, -gunThick / 2, gunLen, gunThick);
+
+      if (muzzleFlashTimer > 0) {
+        const fx = gx + gunLen + 2;
+        ctx.fillStyle = "rgba(255, 210, 90, 0.9)";
+        ctx.beginPath();
+        ctx.moveTo(fx, 0);
+        ctx.lineTo(fx + 18, -7);
+        ctx.lineTo(fx + 12, 0);
+        ctx.lineTo(fx + 18, 7);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      ctx.beginPath();
+      ctx.arc(0, 0, player.radius, 0, Math.PI * 2);
+      ctx.fillStyle = "#263244";
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = "#8b949e";
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(-1, 0, player.radius * 0.58, 0, Math.PI * 2);
+      ctx.fillStyle = "#3b4d66";
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function drawZombies() {
+      for (const z of zombies) {
+        ctx.fillStyle = "rgba(0, 0, 0, 0.4)";
+        ctx.beginPath();
+        ctx.ellipse(z.x - 2, z.y + 7, z.radius * 1.04, z.radius * 0.68, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const sway = Math.sin(z.walkPhase) * (z.isBrute ? 1.6 : 2.6);
+        ctx.save();
+        ctx.translate(z.x, z.y + sway);
+
+        const skinColor = z.isBrute ? "#5c4949" : z.variant.skin;
+        const shirtColor = z.isBrute ? "#2a2326" : z.variant.shirt;
+
+        const angleToPlayer = Math.atan2(player.y - z.y, player.x - z.x);
+        ctx.rotate(angleToPlayer);
+
+        const armSwing = Math.sin(z.walkPhase) * 3.5;
+        ctx.fillStyle = skinColor;
+        ctx.fillRect(z.radius - 4, -z.radius * 0.55, 13 + armSwing * 0.4, z.isBrute ? 6.5 : 5);
+        ctx.fillRect(z.radius - 4, z.radius * 0.55 - 5, 13 - armSwing * 0.4, z.isBrute ? 6.5 : 5);
+
+        ctx.beginPath();
+        ctx.arc(-2, 0, z.radius * 0.92, 0, Math.PI * 2);
+        ctx.fillStyle = shirtColor;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#0b0e13";
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(2, 0, z.radius * 0.64, 0, Math.PI * 2);
+        ctx.fillStyle = skinColor;
+        ctx.fill();
+
+        ctx.strokeStyle = "rgba(140, 25, 25, 0.78)";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(0, -4);
+        ctx.lineTo(6, 3);
+        ctx.stroke();
+
+        ctx.fillStyle = z.isRunner ? "#ff9e44" : "#ff4d4d";
+        ctx.beginPath();
+        ctx.arc(6.5, -4, 2.2, 0, Math.PI * 2);
+        ctx.arc(6.5, 4, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+
+        if (z.hp < z.maxHp || z.tier > 1) {
+          const barW = z.radius * 1.8;
+          const barH = 4.5;
+          const bx = z.x - barW / 2;
+          const by = z.y - z.radius - 12;
+          ctx.fillStyle = "rgba(0,0,0,0.7)";
+          ctx.fillRect(bx, by, barW, barH);
+          ctx.fillStyle = "#da3633";
+          ctx.fillRect(bx, by, barW * Math.max(0, z.hp / z.maxHp), barH);
+        }
+      }
+    }
+
+    function drawBullets() {
+      for (const b of bullets) {
+        const grad = ctx.createLinearGradient(b.prevX, b.prevY, b.x, b.y);
+        grad.addColorStop(0, "rgba(255, 225, 130, 0)");
+        grad.addColorStop(1, player.weaponLevel >= 3 ? "#ffd33d" : "#ffe89e");
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = player.weaponLevel >= 4 ? 3 : 2.2;
+        ctx.beginPath();
+        ctx.moveTo(b.prevX, b.prevY);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+    }
+
+    function drawParticlesAndTexts() {
+      for (const p of particles) {
+        ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      ctx.textAlign = "center";
+      for (const ft of floatingTexts) {
+        ctx.globalAlpha = Math.max(0, ft.life / ft.maxLife);
+        ctx.font = "900 14.5px Arial";
+        ctx.fillStyle = ft.color;
+        ctx.fillText(ft.text, ft.x, ft.y);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function drawDamageFlash() {
+      if (damageFlash > 0) {
+        const vig = ctx.createRadialGradient(
+          canvas.width / 2,
+          canvas.height / 2,
+          canvas.width * 0.22,
+          canvas.width / 2,
+          canvas.height / 2,
+          canvas.width * 0.65
+        );
+        vig.addColorStop(0, "rgba(218, 54, 51, 0)");
+        vig.addColorStop(1, `rgba(218, 54, 51, ${damageFlash * 0.45})`);
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function gameLoop(now) {
+      if (!gameRunning) return;
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      if (!isPaused) {
+        update(dt);
+      }
+
+      ctx.save();
+      if (screenShake > 0) {
+        const sx = (Math.random() - 0.5) * screenShake * 1.6;
+        const sy = (Math.random() - 0.5) * screenShake * 1.6;
+        ctx.translate(sx, sy);
+      }
+
+      ctx.clearRect(-20, -20, canvas.width + 40, canvas.height + 40);
+      drawBackground();
+      drawSpotlight();
+      drawCasings();
+      drawZombies();
+      drawBullets();
+      drawPlayer();
+      drawParticlesAndTexts();
+      drawDamageFlash();
+
+      ctx.restore();
+
+      requestAnimationFrame(gameLoop);
+    }
+
+    resetGame();
+    drawBackground();
+    drawSpotlight();
+    drawPlayer();
+  </script>
+</body>
+</html>

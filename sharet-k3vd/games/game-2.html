@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>הסופגניות של או יהודה</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fff4e0;
+      color: #2c1608;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .header {
+      max-width: 900px;
+      margin: 0 auto 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sign {
+      flex: 2;
+      min-width: 250px;
+      background: #c92a2a;
+      color: #fff9db;
+      border: 4px solid #ffd43b;
+      border-radius: 18px;
+      padding: 12px 18px;
+    }
+
+    .sign h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    .cash-box {
+      flex: 1;
+      min-width: 210px;
+      background: #2b8a3e;
+      color: #ffffff;
+      border: 4px solid #8ce99a;
+      border-radius: 18px;
+      padding: 12px 18px;
+    }
+
+    .cash-box .amount {
+      font-size: 32px;
+      font-weight: bold;
+      margin-top: 4px;
+    }
+
+    .customer-box {
+      max-width: 900px;
+      margin: 0 auto 16px;
+      background: #ffffff;
+      border: 3px solid #ffa94d;
+      border-radius: 18px;
+      padding: 14px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .grid {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: #ffffff;
+      border: 2px solid #ffd8a8;
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .donut-area {
+      position: relative;
+      height: 250px;
+      background: #fff9db;
+      border-radius: 16px;
+      border: 2px dashed #f59f00;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .donut-base {
+      width: 190px;
+      height: 150px;
+      background: #e89b3c;
+      border: 6px solid #c97a2b;
+      border-radius: 50%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 14px rgba(0, 0, 0, 0.15);
+    }
+
+    .topping-badge {
+      position: absolute;
+      background: #ffffff;
+      border: 2px solid #5c2c0c;
+      border-radius: 12px;
+      padding: 4px 8px;
+      font-size: 14px;
+      font-weight: bold;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .toppings-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .t-btn {
+      background: #fff9db;
+      border: 2px solid #f59f00;
+      border-radius: 14px;
+      padding: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .t-btn.selected {
+      background: #ffe3e3;
+      border-color: #c92a2a;
+    }
+
+    .action-btn {
+      padding: 12px 18px;
+      font-size: 17px;
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      margin: 4px;
+    }
+
+    .serve-btn {
+      background: #2f9e44;
+      color: #ffffff;
+    }
+
+    .clear-btn {
+      background: #e9ecef;
+      color: #212529;
+    }
+
+    #statusMsg {
+      margin-top: 10px;
+      font-weight: bold;
+      min-height: 24px;
+      color: #2b8a3e;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="sign">
+      <h1>הסופגניות של או יהודה</h1>
+    </div>
+    <div class="cash-box">
+      <div>הכסף בקופה</div>
+      <div class="amount" id="moneyDisplay">₪0</div>
+    </div>
+  </div>
+
+  <div class="customer-box" id="customerOrder">
+    לקוח טוען הזמנה...
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>הסופגנייה בדוכן</h2>
+      <div class="donut-area">
+        <div class="donut-base" id="donutBase">
+          <span id="plainLabel" style="font-weight:bold; color:#5c2c0c;">סופגנייה</span>
+        </div>
+      </div>
+      <div id="chosenText" style="margin-bottom: 10px; font-weight: bold;">תוספות: בלי כלום</div>
+      <button class="action-btn serve-btn" type="button" onclick="serveDonut()">הגש וקבל כסף</button>
+      <button class="action-btn clear-btn" type="button" onclick="clearToppings()">בלי כלום</button>
+      <div id="statusMsg"></div>
+    </div>
+
+    <div class="card">
+      <h2>לחצו על תוספת</h2>
+      <div class="toppings-list">
+        <button class="t-btn" type="button" onclick="toggleTopping('קינדר', '🥚 קינדר')">🥚 קינדר (+₪4)</button>
+        <button class="t-btn" type="button" onclick="toggleTopping('ריבה', '🍓 ריבה')">🍓 ריבה (+₪4)</button>
+        <button class="t-btn" type="button" onclick="toggleTopping('ריבת חלב', '🍯 ריבת חלב')">🍯 ריבת חלב (+₪4)</button>
+        <button class="t-btn" type="button" onclick="toggleTopping('שוקולד', '🍫 שוקולד')">🍫 שוקולד (+₪4)</button>
+        <button class="t-btn" type="button" onclick="toggleTopping('פיסטוק', '🟢 פיסטוק')">🟢 פיסטוק (+₪4)</button>
+        <button class="t-btn" type="button" onclick="clearToppings()">⚪ בלי כלום (₪10)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TOPPINGS = ["קינדר", "ריבה", "ריבת חלב", "שוקולד", "פיסטוק"];
+    const CUSTOMERS = ["יוסי", "דנה", "אורי", "תמר", "נועם"];
+    const POSITIONS = [
+      { top: "12px", right: "18px" },
+      { top: "14px", left: "18px" },
+      { bottom: "14px", right: "22px" },
+      { bottom: "14px", left: "22px" },
+      { top: "55px", right: "45px" }
+    ];
+
+    let selected = [];
+    let cash = 0;
+    let currentOrder = [];
+    let currentCustomer = "";
+
+    function newOrder() {
+      currentCustomer = CUSTOMERS[Math.floor(Math.random() * CUSTOMERS.length)];
+      const r = Math.random();
+      if (r < 0.2) {
+        currentOrder = [];
+      } else {
+        const pick = TOPPINGS[Math.floor(Math.random() * TOPPINGS.length)];
+        currentOrder = [pick];
+      }
+      const orderDesc = currentOrder.length === 0 ? "בלי כלום" : currentOrder.join(" + ");
+      document.getElementById("customerOrder").textContent =
+        `לקוח: ${currentCustomer} מבקש סופגנייה עם: ${orderDesc}`;
+    }
+
+    function renderDonut() {
+      const donutBase = document.getElementById("donutBase");
+      donutBase.querySelectorAll(".topping-badge").forEach((el) => el.remove());
+
+      const plainLabel = document.getElementById("plainLabel");
+      plainLabel.style.display = selected.length === 0 ? "inline" : "none";
+
+      selected.forEach((item, idx) => {
+        const badge = document.createElement("div");
+        badge.className = "topping-badge";
+        badge.textContent = item.label;
+        const pos = POSITIONS[idx % POSITIONS.length];
+        if (pos.top) badge.style.top = pos.top;
+        if (pos.bottom) badge.style.bottom = pos.bottom;
+        if (pos.left) badge.style.left = pos.left;
+        if (pos.right) badge.style.right = pos.right;
+        donutBase.appendChild(badge);
+      });
+
+      const names = selected.map((x) => x.name);
+      document.getElementById("chosenText").textContent =
+        "תוספות: " + (names.length === 0 ? "בלי כלום" : names.join(" + "));
+
+      document.querySelectorAll(".t-btn").forEach((btn) => {
+        const txt = btn.textContent;
+        const matched = names.some((n) => txt.includes(n));
+        btn.classList.toggle("selected", matched);
+      });
+    }
+
+    function toggleTopping(name, label) {
+      const existsIndex = selected.findIndex((x) => x.name === name);
+      if (existsIndex >= 0) {
+        selected.splice(existsIndex, 1);
+      } else {
+        selected.push({ name, label });
+      }
+      document.getElementById("statusMsg").textContent = "";
+      renderDonut();
+    }
+
+    function clearToppings() {
+      selected = [];
+      renderDonut();
+    }
+
+    function serveDonut() {
+      const names = selected.map((x) => x.name);
+      const isMatch =
+        names.length === currentOrder.length &&
+        currentOrder.every((item) => names.includes(item));
+
+      const earned = 10 + names.length * 4 + (isMatch ? 3 : 0);
+      cash += earned;
+      document.getElementById("moneyDisplay").textContent =

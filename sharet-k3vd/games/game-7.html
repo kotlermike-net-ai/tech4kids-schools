@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Who's That Pokémon?</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@600;800&display=swap');
+
+  :root {
+    --poke-red: #EE1515;
+    --poke-dark-red: #b80f0f;
+    --poke-yellow: #FFCB05;
+    --poke-blue: #2A75BB;
+    --poke-dark-blue: #1d5284;
+    --bg-gradient: radial-gradient(circle at center, #3B4CCA 0%, #1d2671 100%);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    padding: 15px;
+    overflow-x: hidden;
+  }
+
+  .game-container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    border: 4px solid var(--poke-yellow);
+    border-radius: 28px;
+    width: 100%;
+    max-width: 580px;
+    padding: 25px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(255, 203, 5, 0.2);
+    text-align: center;
+    position: relative;
+  }
+
+  header {
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2.3rem;
+    color: var(--poke-yellow);
+    text-shadow: 3px 3px 0px var(--poke-blue), -2px -2px 0px var(--poke-blue), 2px -2px 0px var(--poke-blue), -2px 2px 0px var(--poke-blue);
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+
+  .stats-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.35);
+    padding: 10px 18px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 1rem;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .stat-item span {
+    color: var(--poke-yellow);
+    font-size: 1.15rem;
+  }
+
+  .gen-select {
+    background: var(--poke-blue);
+    color: white;
+    border: 2px solid var(--poke-yellow);
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    cursor: pointer;
+    outline: none;
+  }
+
+  /* Wrapper for Stage + Orbiting Pokémon */
+  .stage-wrapper {
+    position: relative;
+    width: 340px;
+    height: 340px;
+    margin: 12px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Orbiting Ring */
+  .orbit-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    animation: spinOrbit 36s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  @keyframes spinOrbit {
+    100% { transform: rotate(360deg); }
+  }
+
+  @keyframes counterSpin {
+    100% { transform: translate(-50%, -50%) rotate(-360deg); }
+  }
+
+  .orbit-sprite {
+    position: absolute;
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
+    animation: counterSpin 36s linear infinite;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55));
+    opacity: 0.92;
+    image-rendering: pixelated;
+  }
+
+  /* Pokémon Guessing Circle */
+  .stage {
+    position: relative;
+    width: 225px;
+    height: 225px;
+    background: radial-gradient(circle, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0.05) 70%);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 3px dashed rgba(255, 203, 5, 0.55);
+    z-index: 2;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.35);
+  }
+
+  .burst {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: repeating-conic-gradient(
+      from 0deg,
+      rgba(255, 203, 5, 0.2) 0deg 15deg,
+      transparent 15deg 30deg
+    );
+    animation: spin 18s linear infinite;
+    z-index: 1;
+  }
+
+  @keyframes spin {
+    100% { transform: rotate(360deg); }
+  }
+
+  #pokemon-img {
+    width: 185px;
+    height: 185px;
+    object-fit: contain;
+    z-index: 2;
+    user-select: none;
+    -webkit-user-drag: none;
+    transition: filter 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .silhouette {
+    filter: brightness(0) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.6));
+  }
+
+  .revealed {
+    filter: brightness(1) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.5));
+    transform: scale(1.12);
+  }
+
+  .loader {
+    width: 48px;
+    height: 48px;
+    border: 5px solid #fff;
+    border-top: 5px solid var(--poke-red);
+    border-bottom: 5px solid #fff;
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+    z-index: 3;
+    display: none;
+  }
+
+  /* Hint & Info Pills */
+  .hint-box {
+    min-height: 34px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    animation: popIn 0.3s ease;
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0.7); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* Multiple Choice Grid */
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .option-btn {
+    background: #ffffff;
+    color: #1e272e;
+    border: none;
+    border-bottom: 5px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 13px 10px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.15rem;
+    text-transform: capitalize;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  }
+
+  .option-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    background: var(--poke-yellow);
+    border-bottom-color: #d4a700;
+  }
+
+  .option-btn:active:not(:disabled) {
+    transform: translateY(2px);
+    border-bottom-width: 2px;
+  }
+
+  .option-btn:disabled {
+    cursor: default;
+  }
+
+  .option-btn.correct {
+    background: #2ed573 !important;
+    color: #fff !important;
+    border-bottom-color: #1eae59 !important;
+    animation: bounce 0.45s ease;
+  }
+
+  .option-btn.wrong {
+    background: #ff4757 !important;
+    color: #fff !important;
+    border-bottom-color: #c23643 !important;
+    opacity: 0.85;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+
+  /* Controls & Feedback */
+  .feedback {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.3rem;
+    min-height: 30px;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+  }
+
+  .controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .action-btn {
+    padding: 12px 24px;
+    border-radius: 50px;
+    border: none;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  }
+
+  .action-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+  }
+
+  .hint-btn {
+    background: var(--poke-blue);
+    color: #fff;
+    border: 2px solid #63a4ff;
+  }
+
+  .hint-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .next-btn {
+    background: var(--poke-red);
+    color: #fff;
+    border: 2px solid #ff7675;
+    display: none;
+  }
+
+  @media (max-width: 450px) {
+    h1 { font-size: 1.8rem; }
+    .options-grid { grid-template-columns: 1fr; }
+    .stage-wrapper { width: 290px; height: 290px; }
+    .stage { width: 190px; height: 190px; }
+    #pokemon-img { width: 155px; height: 155px; }
+    .orbit-sprite { width: 44px; height: 44px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="game-container">
+  <header>
+    <h1>Who's That Pokémon?</h1>
+    <div class="stats-bar">
+      <div class="stat-item">Score: <span id="score">0</span></div>
+      <div class="stat-item">Streak: <span id="streak">0</span> 🔥</div>
+      <select id="gen-select" class="gen-select" title="Select Generation">
+        <option value="1-151">Gen 1 (Kanto)</option>
+        <option value="1-251">Gen 1–2 (Johto)</option>
+        <option value="1-386">Gen 1–3 (Hoenn)</option>
+        <option value="1-493">Gen 1–4 (Sinnoh)</option>
+        <option value="1-649">Gen 1–5 (Unova)</option>
+        <option value="650-721">Gen 6 Only (Kalos)</option>
+        <option value="1-721">Gen 1–6 (Kalos)</option>
+        <option value="1-898">All Gens (1–8)</option>
+      </select>
+    </div>
+  </header>
+
+  <div class="stage-wrapper">
+    <!-- Orbiting Pokémon around the circle -->
+    <div class="orbit-ring" id="orbit-ring"></div>
+
+    <!-- Main Guessing Circle -->
+    <div class="stage">
+      <div class="burst"></div>
+      <div class="loader" id="loader"></div>
+      <img id="pokemon-img" class="silhouette" src="" alt="Mystery Pokémon">
+    </div>
+  </div>
+
+  <div class="hint-box" id="hint-box"></div>
+
+  <div class="feedback" id="feedback"></div>
+
+  <div class="options-grid" id="options-grid"></div>
+
+  <div class="controls">
+    <button class="action-btn hint-btn" id="hint-btn">💡 Type Hint (-5 pts)</button>
+    <button class="action-btn next-btn" id="next-btn">Next Pokémon ➡️</button>
+  </div>
+</div>
+
+<script>
+  const imgEl = document.getElementById('pokemon-img');
+  const loaderEl = document.getElementById('loader');
+  const optionsGrid = document.getElementById('options-grid');
+  const feedbackEl = document.getElementById('feedback');
+  const hintBox = document.getElementById('hint-box');
+  const hintBtn = document.getElementById('hint-btn');
+  const nextBtn = document.getElementById('next-btn');
+  const scoreEl = document.getElementById('score');
+  const streakEl = document.getElementById('streak');
+  const genSelect = document.getElementById('gen-select');
+  const orbitRing = document.getElementById('orbit-ring');
+
+  let score = 0;
+  let streak = 0;
+  let currentPokemon = null;
+  let hintUsed = false;
+  let roundOver = false;
+  let allSpeciesNames = [];
+
+  const typeColors = {
+    normal: '#A8A77A', fire: '#EE8130', water: '#6390F0', electric: '#F7D02C',
+    grass: '#7AC74C', ice: '#96D9D6', fighting: '#C22E28', poison: '#A33EA1',
+    ground: '#E2BF65', flying: '#A98FF3', psychic: '#F95587', bug: '#A6B91A',
+    rock: '#B6A136', ghost: '#735797', dragon: '#6F35FC', dark: '#705746',
+    steel: '#B7B7CE', fairy: '#D685AD'
+  };
+
+  function getGenRange() {
+    const [minId, maxId] = genSelect.value.split('-').map(Number);
+    return { minId, maxId };
+  }
+
+  function getRandomId(minId, maxId) {
+    return Math.floor(Math.random() * (maxId - minId + 1)) + minId;
+  }
+
+  // Place 12 Pokémon sprites in a circle around the guessing stage
+  function buildOrbitingPokemon() {
+    const { minId, maxId } = getGenRange();
+    const count = 12;
+    const radiusPercent = 43.5;
+    orbitRing.innerHTML = '';
+
+    const usedIds = new Set();
+    while (usedIds.size < count) {
+      usedIds.add(getRandomId(minId, maxId));
+    }
+
+    Array.from(usedIds).forEach((id, index) => {
+      const angle = (index / count) * 2 * Math.PI;
+      const x = 50 + radiusPercent * Math.cos(angle);
+      const y = 50 + radiusPercent * Math.sin(angle);
+
+      const sprite = document.createElement('img');
+      sprite.className = 'orbit-sprite';
+      sprite.src = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
+      sprite.alt = '';
+      sprite.style.left = `${x}%`;
+      sprite.style.top = `${y}%`;
+      orbitRing.appendChild(sprite);
+    });
+  }
+
+  // Preload species names for fast decoy generation
+  async function loadSpeciesList() {
+    try {
+      const res = await fetch('https://pokeapi.co/api/v2/pokemon-species?limit=905');
+      const data = await res.json();
+      allSpeciesNames = data.results.map(p => formatName(p.name));
+    } catch (e) {
+      allSpeciesNames = [
+        "Bulbasaur","Charmander","Squirtle","Pikachu","Jigglypuff","Meowth",
+        "Psyduck","Growlithe","Abra","Machop","Geodude","Gengar","Onix",
+        "Cubone","Eevee","Snorlax","Dragonite","Mewtwo","Chikorita","Cyndaquil",
+        "Totodile","Togepi","Lucario","Garchomp","Chespin","Fennekin","Froakie",
+        "Talonflame","Sylveon","Greninja","Aegislash","Goodra","Noivern","Xerneas","Yveltal"
+      ];
+    }
+  }
+
+  function formatName(name) {
+    return name
+      .replace('-m', ' ♂')
+      .replace('-f', ' ♀')
+      .replace(/-/g, ' ');
+  }
+
+  async function startNewRound() {
+    roundOver = false;
+    hintUsed = false;
+    feedbackEl.textContent = '';
+    hintBox.innerHTML = '';
+    optionsGrid.innerHTML = '';
+    nextBtn.style.display = 'none';
+    hintBtn.disabled = false;
+
+    imgEl.style.display = 'none';
+    imgEl.classList.remove('revealed');
+    imgEl.classList.add('silhouette');
+    loaderEl.style.display = 'block';
+
+    const { minId, maxId } = getGenRange();
+    const targetId = getRandomId(minId, maxId);
+
+    try {
+      const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${targetId}`);
+      const data = await res.json();
+
+      const cleanName = formatName(data.species.name);
+      const types = data.types.map(t => t.type.name);
+      const artwork = data.sprites.other['official-artwork'].front_default || data.sprites.front_default;
+
+      currentPokemon = {
+        id: targetId,
+        name: cleanName,
+        types: types
+      };
+
+      const tempImg = new Image();
+      tempImg.onload = () => {
+        imgEl.src = artwork;
+        loaderEl.style.display = 'none';
+        imgEl.style.display = 'block';
+        renderOptions(cleanName, minId, maxId);
+      };
+      tempImg.src = artwork;
+
+    } catch (err) {
+      loaderEl.style.display = 'none';
+      feedbackEl.textContent = 'Connection error! Click Next to retry.';
+      nextBtn.style.display = 'inline-block';
+    }
+  }
+
+  function renderOptions(correctName, minId, maxId) {
+    const choices = new Set([correctName]);
+    const pool = allSpeciesNames.slice(minId - 1, maxId);
+    const activePool = pool.length >= 4 ? pool : allSpeciesNames;
+
+    while (choices.size < 4) {
+      const randomChoice = activePool[Math.floor(Math.random() * activePool.length)] || "Greninja";
+      choices.add(randomChoice);
+    }
+
+    const shuffled = Array.from(choices).sort(() => Math.random() - 0.5);
+
+    shuffled.forEach(name => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.textContent = name;
+      btn.onclick = () => handleGuess(btn, name);
+      optionsGrid.appendChild(btn);
+    });
+  }
+
+  function handleGuess(selectedBtn, guessedName) {
+    if (roundOver) return;
+    roundOver = true;
+    hintBtn.disabled = true;
+
+    imgEl.classList.remove('silhouette');
+    imgEl.classList.add('revealed');
+
+    const buttons = document.querySelectorAll('.option-btn');
+    buttons.forEach(b => b.disabled = true);
+
+    if (guessedName === currentPokemon.name) {
+      selectedBtn.classList.add('correct');
+      const pointsEarned = hintUsed ? 5 : 10;
+      score += pointsEarned;
+      streak += 1;
+      feedbackEl.style.color = '#2ed573';
+      feedbackEl.textContent = `🎉 It's ${currentPokemon.name.toUpperCase()}! (+${pointsEarned} pts)`;
+    } else {
+      selectedBtn.classList.add('wrong');
+      streak = 0;
+      feedbackEl.style.color = '#ff6b81';
+      feedbackEl.textContent = `❌ Nope! It's ${currentPokemon.name.toUpperCase()}!`;
+
+      buttons.forEach(b => {
+        if (b.textContent === currentPokemon.name) {
+          b.classList.add('correct');
+        }
+      });
+    }
+
+    showPokemonBadges(true);
+
+    scoreEl.textContent = score;
+    streakEl.textContent = streak;
+    nextBtn.style.display = 'inline-block';
+  }
+
+  function showPokemonBadges(includeDexNumber = false) {
+    hintBox.innerHTML = '';
+    if (includeDexNumber) {
+      const numBadge = document.createElement('span');
+      numBadge.className = 'badge';
+      numBadge.textContent = `#${String(currentPokemon.id).padStart(3, '0')}`;
+      hintBox.appendChild(numBadge);
+    }
+
+    currentPokemon.types.forEach(type => {
+      const badge = document.createElement('span');
+      badge.className = 'badge';
+      badge.textContent = type;
+      badge.style.backgroundColor = typeColors[type] || '#555';
+      hintBox.appendChild(badge);
+    });
+  }
+
+  hintBtn.addEventListener('click', () => {
+    if (roundOver || hintUsed || !currentPokemon) return;
+    hintUsed = true;
+    hintBtn.disabled = true;
+    showPokemonBadges(false);
+  });
+
+  nextBtn.addEventListener('click', startNewRound);
+  genSelect.addEventListener('change', () => {
+    buildOrbitingPokemon();
+    startNewRound();
+  });
+
+  // Initialize game
+  (async function init() {
+    buildOrbitingPokemon();
+    await loadSpeciesList();
+    startNewRound();
+  })();
+</script>
+</body>
+</html>
